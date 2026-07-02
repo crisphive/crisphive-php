@@ -102,7 +102,7 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => null,
         'id' => 'uuid',
         'job_title' => null,
-        'join_date' => null,
+        'join_date' => 'date',
         'last_login_at' => 'date-time',
         'leads' => null,
         'phone' => null,

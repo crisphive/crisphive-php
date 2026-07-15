@@ -1,6 +1,6 @@
 {
     "name": "crisphive/crisphive-php",
-    "description": "Official PHP SDK for the CrispHive API.",
+    "description": "Official PHP SDK for the Crisphive API.",
     "keywords": [
         "crisphive",
         "api",
@@ -11,7 +11,7 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "CrispHive",
+            "name": "Crisphive",
             "email": "developer@crisphive.com",
             "homepage": "https://crisphive.com"
         }

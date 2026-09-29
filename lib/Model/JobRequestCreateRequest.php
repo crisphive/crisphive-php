@@ -486,7 +486,7 @@ class JobRequestCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets job_type_id
      *
-     * @param string|null $job_type_id UUID of the job type to classify this job. Optional; null leaves the job unclassified.
+     * @param string|null $job_type_id UUID of the job type to classify this job. Optional: omitted, the business's DEFAULT job type (`is_default`, the seeded \"General\") is used, so every new job has a type and can be quoted from its default duration.
      *
      * @return self
      */

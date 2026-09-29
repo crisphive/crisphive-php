@@ -63,6 +63,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => 'string',
         'emergency_start' => '\DateTime',
         'mode' => 'string',
+        'reassign_fallbacks' => '\Crisphive\Model\JobRequestReassignFallback[]',
         'reassignments' => '\Crisphive\Model\JobRequestRescheduleReassignment[]',
         'technician_id' => 'string',
         'total_moves' => 'int',
@@ -83,6 +84,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => 'uuid',
         'emergency_start' => 'date-time',
         'mode' => null,
+        'reassign_fallbacks' => null,
         'reassignments' => null,
         'technician_id' => 'uuid',
         'total_moves' => null,
@@ -101,6 +103,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => false,
         'emergency_start' => false,
         'mode' => false,
+        'reassign_fallbacks' => false,
         'reassignments' => false,
         'technician_id' => false,
         'total_moves' => false,
@@ -199,6 +202,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => 'emergency_job_id',
         'emergency_start' => 'emergency_start',
         'mode' => 'mode',
+        'reassign_fallbacks' => 'reassign_fallbacks',
         'reassignments' => 'reassignments',
         'technician_id' => 'technician_id',
         'total_moves' => 'total_moves',
@@ -217,6 +221,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => 'setEmergencyJobId',
         'emergency_start' => 'setEmergencyStart',
         'mode' => 'setMode',
+        'reassign_fallbacks' => 'setReassignFallbacks',
         'reassignments' => 'setReassignments',
         'technician_id' => 'setTechnicianId',
         'total_moves' => 'setTotalMoves',
@@ -235,6 +240,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         'emergency_job_id' => 'getEmergencyJobId',
         'emergency_start' => 'getEmergencyStart',
         'mode' => 'getMode',
+        'reassign_fallbacks' => 'getReassignFallbacks',
         'reassignments' => 'getReassignments',
         'technician_id' => 'getTechnicianId',
         'total_moves' => 'getTotalMoves',
@@ -319,6 +325,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('emergency_job_id', $data ?? [], null);
         $this->setIfExists('emergency_start', $data ?? [], null);
         $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('reassign_fallbacks', $data ?? [], null);
         $this->setIfExists('reassignments', $data ?? [], null);
         $this->setIfExists('technician_id', $data ?? [], null);
         $this->setIfExists('total_moves', $data ?? [], null);
@@ -549,6 +556,33 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets reassign_fallbacks
+     *
+     * @return \Crisphive\Model\JobRequestReassignFallback[]|null
+     */
+    public function getReassignFallbacks()
+    {
+        return $this->container['reassign_fallbacks'];
+    }
+
+    /**
+     * Sets reassign_fallbacks
+     *
+     * @param \Crisphive\Model\JobRequestReassignFallback[]|null $reassign_fallbacks ReassignFallbacks: one entry per displaced job that reassign mode could NOT re-staff, and therefore left in days[].moves[] to be rescheduled. Empty in reschedule mode. Read this INSTEAD of inferring \"nobody was free\" from an empty reassignments[] — the two are different states (no fallbacks + empty reassignments means nothing was displaced at all).
+     *
+     * @return self
+     */
+    public function setReassignFallbacks($reassign_fallbacks)
+    {
+        if (is_null($reassign_fallbacks)) {
+            throw new \InvalidArgumentException('non-nullable reassign_fallbacks cannot be null');
+        }
+        $this->container['reassign_fallbacks'] = $reassign_fallbacks;
+
+        return $this;
+    }
+
+    /**
      * Gets reassignments
      *
      * @return \Crisphive\Model\JobRequestRescheduleReassignment[]|null
@@ -642,7 +676,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets warnings
      *
-     * @param \Crisphive\Model\JobRequestMoveWarning[]|null $warnings Non-blocking consequences the coordinator accepts by committing (TIME_OFF_OVERLAP per displaced job landing in the tech's approved leave).
+     * @param \Crisphive\Model\JobRequestMoveWarning[]|null $warnings Non-blocking consequences the coordinator accepts by committing (TIME_OFF_OVERLAP per displaced job landing in the tech's approved leave, CALENDAR_OVERLAP per displaced job landing on a personal calendar event).
      *
      * @return self
      */

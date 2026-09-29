@@ -66,6 +66,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => 'string',
         'join_date' => '\DateTime',
         'lead_ids' => 'string[]',
+        'notify' => 'bool',
         'phone' => 'string',
         'service_area_ids' => 'string[]',
         'start_location_lat' => 'float',
@@ -90,6 +91,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => null,
         'join_date' => 'date',
         'lead_ids' => 'uuid',
+        'notify' => null,
         'phone' => null,
         'service_area_ids' => 'uuid',
         'start_location_lat' => null,
@@ -112,6 +114,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => false,
         'join_date' => false,
         'lead_ids' => false,
+        'notify' => false,
         'phone' => false,
         'service_area_ids' => false,
         'start_location_lat' => false,
@@ -214,6 +217,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => 'job_title',
         'join_date' => 'join_date',
         'lead_ids' => 'lead_ids',
+        'notify' => 'notify',
         'phone' => 'phone',
         'service_area_ids' => 'service_area_ids',
         'start_location_lat' => 'start_location_lat',
@@ -236,6 +240,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => 'setJobTitle',
         'join_date' => 'setJoinDate',
         'lead_ids' => 'setLeadIds',
+        'notify' => 'setNotify',
         'phone' => 'setPhone',
         'service_area_ids' => 'setServiceAreaIds',
         'start_location_lat' => 'setStartLocationLat',
@@ -258,6 +263,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'job_title' => 'getJobTitle',
         'join_date' => 'getJoinDate',
         'lead_ids' => 'getLeadIds',
+        'notify' => 'getNotify',
         'phone' => 'getPhone',
         'service_area_ids' => 'getServiceAreaIds',
         'start_location_lat' => 'getStartLocationLat',
@@ -363,6 +369,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('job_title', $data ?? [], null);
         $this->setIfExists('join_date', $data ?? [], null);
         $this->setIfExists('lead_ids', $data ?? [], null);
+        $this->setIfExists('notify', $data ?? [], null);
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('service_area_ids', $data ?? [], null);
         $this->setIfExists('start_location_lat', $data ?? [], null);
@@ -754,6 +761,33 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets notify
+     *
+     * @return bool|null
+     */
+    public function getNotify()
+    {
+        return $this->container['notify'];
+    }
+
+    /**
+     * Sets notify
+     *
+     * @param bool|null $notify Whether to send the new member the \"you have been added to {business}\" message (email when an email was supplied, SMS when a phone was, both when both). Omitted or true sends it; false stays silent. Set false for bulk imports so seeding a roster does not text everybody at once.
+     *
+     * @return self
+     */
+    public function setNotify($notify)
+    {
+        if (is_null($notify)) {
+            throw new \InvalidArgumentException('non-nullable notify cannot be null');
+        }
+        $this->container['notify'] = $notify;
+
+        return $this;
+    }
+
+    /**
      * Gets phone
      *
      * @return string|null
@@ -766,7 +800,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets phone
      *
-     * @param string|null $phone At least one of phone/email is required (identity resolution key).
+     * @param string|null $phone Phone number in E.164 international format: a leading `+` and the country code, e.g. `+16135550188`. A bare national number (`6135550188`) is REJECTED with PHONE_INVALID — there is no default region to guess the country from. At least one of phone/email is required (identity resolution key).
      *
      * @return self
      */

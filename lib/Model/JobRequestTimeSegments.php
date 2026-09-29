@@ -459,7 +459,7 @@ class JobRequestTimeSegments implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets days
      *
-     * @param \Crisphive\Model\JobRequestTimeSegmentsDay[]|null $days Offerable days in date order, each with its slot grid. Only slots with at least one feasible technician are offered.
+     * @param \Crisphive\Model\JobRequestTimeSegmentsDay[]|null $days Offerable days in date order, each with its slot grid. Only future slots with at least one feasible technician are offered.
      *
      * @return self
      */
@@ -486,7 +486,7 @@ class JobRequestTimeSegments implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets is_suggested
      *
-     * @param bool|null $is_suggested Reserved UI hint; currently always false.
+     * @param bool|null $is_suggested True when the customer's originally chosen dates yield NO offerable slot — either they are already in the past, or no technician is available on them. `days` then holds fresh SUGGESTED days instead: the same time-of-day periods, scanned from the day after their last chosen date (never before today) across at most 7 days, offering the first 3 days that have availability (may be empty when nothing was found — tell the customer no alternative exists within the week). The FE should surface that their chosen dates didn't work out and these are new suggestions.
      *
      * @return self
      */

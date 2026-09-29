@@ -145,7 +145,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\CreateCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\CreateCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function createCustomer($customer_create_request, $idempotency_key = null, string $contentType = self::contentTypes['createCustomer'][0])
     {
@@ -164,7 +164,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\CreateCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\CreateCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCustomerWithHttpInfo($customer_create_request, $idempotency_key = null, string $contentType = self::contentTypes['createCustomer'][0])
     {
@@ -249,6 +249,33 @@ class CustomerApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -418,6 +445,14 @@ class CustomerApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -640,7 +675,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function deleteCustomer($id, string $contentType = self::contentTypes['deleteCustomer'][0])
     {
@@ -658,7 +693,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteCustomerWithHttpInfo($id, string $contentType = self::contentTypes['deleteCustomer'][0])
     {
@@ -716,6 +751,33 @@ class CustomerApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -850,6 +912,14 @@ class CustomerApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -1057,7 +1127,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\GetCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\GetCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function getCustomer($id, string $contentType = self::contentTypes['getCustomer'][0])
     {
@@ -1075,7 +1145,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\GetCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\GetCustomer200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCustomerWithHttpInfo($id, string $contentType = self::contentTypes['getCustomer'][0])
     {
@@ -1133,6 +1203,33 @@ class CustomerApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1267,6 +1364,14 @@ class CustomerApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -1469,7 +1574,8 @@ class CustomerApi
      *
      * List customers
      *
-     * @param  string|null $q Search name, UID, phone, email (optional)
+     * @param  string|null $q Fuzzy search over name, UID, phone, email (optional)
+     * @param  string|null $phone EXACT caller lookup by phone in E.164 with the leading + (e.g. +16135550188). Separators are stripped, so &#39;+1 (613) 555-0188&#39; works; a bare national number without a country code is refused with PHONE_INVALID. Use this rather than q to identify a caller — q is a substring match and can return the wrong person. (optional)
      * @param  string[]|null $tier Filter by tier: regular|vip (repeatable) (optional)
      * @param  string|null $status Filter by status: active|inactive (optional)
      * @param  string|null $preferred_technician_id Filter by preferred technician UUID (optional)
@@ -1481,11 +1587,11 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListCustomers200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListCustomers200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
-    public function listCustomers($q = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
+    public function listCustomers($q = null, $phone = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
     {
-        list($response) = $this->listCustomersWithHttpInfo($q, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
+        list($response) = $this->listCustomersWithHttpInfo($q, $phone, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
         return $response;
     }
 
@@ -1494,7 +1600,8 @@ class CustomerApi
      *
      * List customers
      *
-     * @param  string|null $q Search name, UID, phone, email (optional)
+     * @param  string|null $q Fuzzy search over name, UID, phone, email (optional)
+     * @param  string|null $phone EXACT caller lookup by phone in E.164 with the leading + (e.g. +16135550188). Separators are stripped, so &#39;+1 (613) 555-0188&#39; works; a bare national number without a country code is refused with PHONE_INVALID. Use this rather than q to identify a caller — q is a substring match and can return the wrong person. (optional)
      * @param  string[]|null $tier Filter by tier: regular|vip (repeatable) (optional)
      * @param  string|null $status Filter by status: active|inactive (optional)
      * @param  string|null $preferred_technician_id Filter by preferred technician UUID (optional)
@@ -1506,11 +1613,11 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListCustomers200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListCustomers200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCustomersWithHttpInfo($q = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
+    public function listCustomersWithHttpInfo($q = null, $phone = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
     {
-        $request = $this->listCustomersRequest($q, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
+        $request = $this->listCustomersRequest($q, $phone, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1591,6 +1698,33 @@ class CustomerApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1713,6 +1847,14 @@ class CustomerApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1731,7 +1873,8 @@ class CustomerApi
      *
      * List customers
      *
-     * @param  string|null $q Search name, UID, phone, email (optional)
+     * @param  string|null $q Fuzzy search over name, UID, phone, email (optional)
+     * @param  string|null $phone EXACT caller lookup by phone in E.164 with the leading + (e.g. +16135550188). Separators are stripped, so &#39;+1 (613) 555-0188&#39; works; a bare national number without a country code is refused with PHONE_INVALID. Use this rather than q to identify a caller — q is a substring match and can return the wrong person. (optional)
      * @param  string[]|null $tier Filter by tier: regular|vip (repeatable) (optional)
      * @param  string|null $status Filter by status: active|inactive (optional)
      * @param  string|null $preferred_technician_id Filter by preferred technician UUID (optional)
@@ -1744,9 +1887,9 @@ class CustomerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCustomersAsync($q = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
+    public function listCustomersAsync($q = null, $phone = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
     {
-        return $this->listCustomersAsyncWithHttpInfo($q, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType)
+        return $this->listCustomersAsyncWithHttpInfo($q, $phone, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1759,7 +1902,8 @@ class CustomerApi
      *
      * List customers
      *
-     * @param  string|null $q Search name, UID, phone, email (optional)
+     * @param  string|null $q Fuzzy search over name, UID, phone, email (optional)
+     * @param  string|null $phone EXACT caller lookup by phone in E.164 with the leading + (e.g. +16135550188). Separators are stripped, so &#39;+1 (613) 555-0188&#39; works; a bare national number without a country code is refused with PHONE_INVALID. Use this rather than q to identify a caller — q is a substring match and can return the wrong person. (optional)
      * @param  string[]|null $tier Filter by tier: regular|vip (repeatable) (optional)
      * @param  string|null $status Filter by status: active|inactive (optional)
      * @param  string|null $preferred_technician_id Filter by preferred technician UUID (optional)
@@ -1772,10 +1916,10 @@ class CustomerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCustomersAsyncWithHttpInfo($q = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
+    public function listCustomersAsyncWithHttpInfo($q = null, $phone = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
     {
         $returnType = '\Crisphive\Model\ListCustomers200Response';
-        $request = $this->listCustomersRequest($q, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
+        $request = $this->listCustomersRequest($q, $phone, $tier, $status, $preferred_technician_id, $sort, $page, $limit, $since, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1816,7 +1960,8 @@ class CustomerApi
     /**
      * Create request for operation 'listCustomers'
      *
-     * @param  string|null $q Search name, UID, phone, email (optional)
+     * @param  string|null $q Fuzzy search over name, UID, phone, email (optional)
+     * @param  string|null $phone EXACT caller lookup by phone in E.164 with the leading + (e.g. +16135550188). Separators are stripped, so &#39;+1 (613) 555-0188&#39; works; a bare national number without a country code is refused with PHONE_INVALID. Use this rather than q to identify a caller — q is a substring match and can return the wrong person. (optional)
      * @param  string[]|null $tier Filter by tier: regular|vip (repeatable) (optional)
      * @param  string|null $status Filter by status: active|inactive (optional)
      * @param  string|null $preferred_technician_id Filter by preferred technician UUID (optional)
@@ -1829,8 +1974,9 @@ class CustomerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCustomersRequest($q = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
+    public function listCustomersRequest($q = null, $phone = null, $tier = null, $status = null, $preferred_technician_id = null, $sort = null, $page = null, $limit = null, $since = null, string $contentType = self::contentTypes['listCustomers'][0])
     {
+
 
 
 
@@ -1852,6 +1998,15 @@ class CustomerApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $q,
             'q', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $phone,
+            'phone', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -1992,7 +2147,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function updateCustomer($id, $customer_update_request, string $contentType = self::contentTypes['updateCustomer'][0])
     {
@@ -2011,7 +2166,7 @@ class CustomerApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCustomerWithHttpInfo($id, $customer_update_request, string $contentType = self::contentTypes['updateCustomer'][0])
     {
@@ -2096,6 +2251,33 @@ class CustomerApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2265,6 +2447,14 @@ class CustomerApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',

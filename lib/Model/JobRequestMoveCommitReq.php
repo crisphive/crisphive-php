@@ -57,6 +57,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override' => 'bool',
         'expected_member_ids' => 'string[]',
         'expected_move_ids' => 'string[]',
         'expected_version' => 'int',
@@ -73,6 +74,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override' => null,
         'expected_member_ids' => 'uuid',
         'expected_move_ids' => 'uuid',
         'expected_version' => null,
@@ -87,6 +89,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override' => false,
         'expected_member_ids' => false,
         'expected_move_ids' => false,
         'expected_version' => false,
@@ -181,6 +184,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override' => 'after_hours_override',
         'expected_member_ids' => 'expected_member_ids',
         'expected_move_ids' => 'expected_move_ids',
         'expected_version' => 'expected_version',
@@ -195,6 +199,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override' => 'setAfterHoursOverride',
         'expected_member_ids' => 'setExpectedMemberIds',
         'expected_move_ids' => 'setExpectedMoveIds',
         'expected_version' => 'setExpectedVersion',
@@ -209,6 +214,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override' => 'getAfterHoursOverride',
         'expected_member_ids' => 'getExpectedMemberIds',
         'expected_move_ids' => 'getExpectedMoveIds',
         'expected_version' => 'getExpectedVersion',
@@ -289,6 +295,7 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('expected_member_ids', $data ?? [], null);
         $this->setIfExists('expected_move_ids', $data ?? [], null);
         $this->setIfExists('expected_version', $data ?? [], null);
@@ -360,6 +367,33 @@ class JobRequestMoveCommitReq implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverride()
+    {
+        return $this->container['after_hours_override'];
+    }
+
+    /**
+     * Sets after_hours_override
+     *
+     * @param bool|null $after_hours_override AfterHoursOverride — drop the non-working-day rejection for a P0 whose technician the coordinator has already phoned. P0 only (JOB_REQUEST_AFTER_HOURS_REQUIRES_P0 otherwise), and the preview then carries an AFTER_HOURS warning. Commit must repeat what the preview was run with.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverride($after_hours_override)
+    {
+        if (is_null($after_hours_override)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override cannot be null');
+        }
+        $this->container['after_hours_override'] = $after_hours_override;
+
+        return $this;
+    }
 
     /**
      * Gets expected_member_ids

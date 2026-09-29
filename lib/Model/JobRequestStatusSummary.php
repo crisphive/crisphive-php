@@ -309,7 +309,7 @@ class JobRequestStatusSummary implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets display_name
      *
-     * @param string|null $display_name Status display name, resolved to the request locale.
+     * @param string|null $display_name Status display name as authored on the workflow (canonical; NOT resolved to the request locale).
      *
      * @return self
      */

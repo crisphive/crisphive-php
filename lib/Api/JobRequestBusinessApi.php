@@ -71,6 +71,12 @@ class JobRequestBusinessApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'bookAndConfirmJobRequest' => [
+            'application/json',
+        ],
+        'commitAbsenceResolve' => [
+            'application/json',
+        ],
         'commitEmergencyReschedule' => [
             'application/json',
         ],
@@ -111,6 +117,9 @@ class JobRequestBusinessApi
             'application/json',
         ],
         'listNearbyTechnicians' => [
+            'application/json',
+        ],
+        'previewAbsenceResolve' => [
             'application/json',
         ],
         'previewEmergencyReschedule' => [
@@ -171,6 +180,1103 @@ class JobRequestBusinessApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation bookAndConfirmJobRequest
+     *
+     * Book, schedule and confirm a job in one call
+     *
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Crisphive\Model\BookAndConfirmJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     */
+    public function bookAndConfirmJobRequest($job_request_book_and_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['bookAndConfirmJobRequest'][0])
+    {
+        list($response) = $this->bookAndConfirmJobRequestWithHttpInfo($job_request_book_and_confirm_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bookAndConfirmJobRequestWithHttpInfo
+     *
+     * Book, schedule and confirm a job in one call
+     *
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Crisphive\Model\BookAndConfirmJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bookAndConfirmJobRequestWithHttpInfo($job_request_book_and_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['bookAndConfirmJobRequest'][0])
+    {
+        $request = $this->bookAndConfirmJobRequestRequest($job_request_book_and_confirm_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crisphive\Model\BookAndConfirmJobRequest200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\BookAndConfirmJobRequest200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\BookAndConfirmJobRequest200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 422:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\Crisphive\Model\BookAndConfirmJobRequest200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\BookAndConfirmJobRequest200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bookAndConfirmJobRequestAsync
+     *
+     * Book, schedule and confirm a job in one call
+     *
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bookAndConfirmJobRequestAsync($job_request_book_and_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['bookAndConfirmJobRequest'][0])
+    {
+        return $this->bookAndConfirmJobRequestAsyncWithHttpInfo($job_request_book_and_confirm_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bookAndConfirmJobRequestAsyncWithHttpInfo
+     *
+     * Book, schedule and confirm a job in one call
+     *
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bookAndConfirmJobRequestAsyncWithHttpInfo($job_request_book_and_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['bookAndConfirmJobRequest'][0])
+    {
+        $returnType = '\Crisphive\Model\BookAndConfirmJobRequest200Response';
+        $request = $this->bookAndConfirmJobRequestRequest($job_request_book_and_confirm_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bookAndConfirmJobRequest'
+     *
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bookAndConfirmJobRequestRequest($job_request_book_and_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['bookAndConfirmJobRequest'][0])
+    {
+
+        // verify the required parameter 'job_request_book_and_confirm_request' is set
+        if ($job_request_book_and_confirm_request === null || (is_array($job_request_book_and_confirm_request) && count($job_request_book_and_confirm_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $job_request_book_and_confirm_request when calling bookAndConfirmJobRequest'
+            );
+        }
+
+
+
+        $resourcePath = '/job-requests/quick';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($job_request_book_and_confirm_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($job_request_book_and_confirm_request));
+            } else {
+                $httpBody = $job_request_book_and_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (Crisphive secret key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation commitAbsenceResolve
+     *
+     * Commit the previewed re-staffing of a technician&#39;s day
+     *
+     * @param  \Crisphive\Model\JobRequestAbsenceCommitRequest $job_request_absence_commit_request preview scope + the previewed assignments to apply (required)
+     * @param  string|null $idempotency_key Unique key making retries safe: a repeat send with the same key replays the original response (header Idempotent-Replayed: true) instead of re-running the operation. Reusing a key with a different body returns 422 IDEMPOTENCY_KEY_REUSE. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['commitAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Crisphive\Model\CommitAbsenceResolve200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     */
+    public function commitAbsenceResolve($job_request_absence_commit_request, $idempotency_key = null, string $contentType = self::contentTypes['commitAbsenceResolve'][0])
+    {
+        list($response) = $this->commitAbsenceResolveWithHttpInfo($job_request_absence_commit_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation commitAbsenceResolveWithHttpInfo
+     *
+     * Commit the previewed re-staffing of a technician&#39;s day
+     *
+     * @param  \Crisphive\Model\JobRequestAbsenceCommitRequest $job_request_absence_commit_request preview scope + the previewed assignments to apply (required)
+     * @param  string|null $idempotency_key Unique key making retries safe: a repeat send with the same key replays the original response (header Idempotent-Replayed: true) instead of re-running the operation. Reusing a key with a different body returns 422 IDEMPOTENCY_KEY_REUSE. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['commitAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Crisphive\Model\CommitAbsenceResolve200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function commitAbsenceResolveWithHttpInfo($job_request_absence_commit_request, $idempotency_key = null, string $contentType = self::contentTypes['commitAbsenceResolve'][0])
+    {
+        $request = $this->commitAbsenceResolveRequest($job_request_absence_commit_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crisphive\Model\CommitAbsenceResolve200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\CommitAbsenceResolve200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\CommitAbsenceResolve200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\Crisphive\Model\CommitAbsenceResolve200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\CommitAbsenceResolve200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation commitAbsenceResolveAsync
+     *
+     * Commit the previewed re-staffing of a technician&#39;s day
+     *
+     * @param  \Crisphive\Model\JobRequestAbsenceCommitRequest $job_request_absence_commit_request preview scope + the previewed assignments to apply (required)
+     * @param  string|null $idempotency_key Unique key making retries safe: a repeat send with the same key replays the original response (header Idempotent-Replayed: true) instead of re-running the operation. Reusing a key with a different body returns 422 IDEMPOTENCY_KEY_REUSE. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['commitAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function commitAbsenceResolveAsync($job_request_absence_commit_request, $idempotency_key = null, string $contentType = self::contentTypes['commitAbsenceResolve'][0])
+    {
+        return $this->commitAbsenceResolveAsyncWithHttpInfo($job_request_absence_commit_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation commitAbsenceResolveAsyncWithHttpInfo
+     *
+     * Commit the previewed re-staffing of a technician&#39;s day
+     *
+     * @param  \Crisphive\Model\JobRequestAbsenceCommitRequest $job_request_absence_commit_request preview scope + the previewed assignments to apply (required)
+     * @param  string|null $idempotency_key Unique key making retries safe: a repeat send with the same key replays the original response (header Idempotent-Replayed: true) instead of re-running the operation. Reusing a key with a different body returns 422 IDEMPOTENCY_KEY_REUSE. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['commitAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function commitAbsenceResolveAsyncWithHttpInfo($job_request_absence_commit_request, $idempotency_key = null, string $contentType = self::contentTypes['commitAbsenceResolve'][0])
+    {
+        $returnType = '\Crisphive\Model\CommitAbsenceResolve200Response';
+        $request = $this->commitAbsenceResolveRequest($job_request_absence_commit_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'commitAbsenceResolve'
+     *
+     * @param  \Crisphive\Model\JobRequestAbsenceCommitRequest $job_request_absence_commit_request preview scope + the previewed assignments to apply (required)
+     * @param  string|null $idempotency_key Unique key making retries safe: a repeat send with the same key replays the original response (header Idempotent-Replayed: true) instead of re-running the operation. Reusing a key with a different body returns 422 IDEMPOTENCY_KEY_REUSE. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['commitAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function commitAbsenceResolveRequest($job_request_absence_commit_request, $idempotency_key = null, string $contentType = self::contentTypes['commitAbsenceResolve'][0])
+    {
+
+        // verify the required parameter 'job_request_absence_commit_request' is set
+        if ($job_request_absence_commit_request === null || (is_array($job_request_absence_commit_request) && count($job_request_absence_commit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $job_request_absence_commit_request when calling commitAbsenceResolve'
+            );
+        }
+
+
+
+        $resourcePath = '/job-requests/absence/commit';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($job_request_absence_commit_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($job_request_absence_commit_request));
+            } else {
+                $httpBody = $job_request_absence_commit_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (Crisphive secret key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -1267,7 +2373,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function confirmJobRequest($id, $job_request_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['confirmJobRequest'][0])
     {
@@ -1287,7 +2393,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function confirmJobRequestWithHttpInfo($id, $job_request_confirm_request, $idempotency_key = null, string $contentType = self::contentTypes['confirmJobRequest'][0])
     {
@@ -1372,6 +2478,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1541,6 +2674,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -1783,7 +2924,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\CreateJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\CreateJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function createJobRequest($job_request_create_request, $x_timezone = null, $idempotency_key = null, string $contentType = self::contentTypes['createJobRequest'][0])
     {
@@ -1803,7 +2944,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\CreateJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\CreateJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function createJobRequestWithHttpInfo($job_request_create_request, $x_timezone = null, $idempotency_key = null, string $contentType = self::contentTypes['createJobRequest'][0])
     {
@@ -1888,6 +3029,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2084,6 +3252,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -2322,7 +3498,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\GetJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\GetJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function getJobRequest($id, string $contentType = self::contentTypes['getJobRequest'][0])
     {
@@ -2340,7 +3516,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\GetJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\GetJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function getJobRequestWithHttpInfo($id, string $contentType = self::contentTypes['getJobRequest'][0])
     {
@@ -2425,6 +3601,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2567,6 +3770,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -2774,7 +3985,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\GetJobRequestTimeline200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\GetJobRequestTimeline200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function getJobRequestTimeline($id, string $contentType = self::contentTypes['getJobRequestTimeline'][0])
     {
@@ -2792,7 +4003,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\GetJobRequestTimeline200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\GetJobRequestTimeline200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function getJobRequestTimelineWithHttpInfo($id, string $contentType = self::contentTypes['getJobRequestTimeline'][0])
     {
@@ -2877,6 +4088,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3019,6 +4257,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -3228,7 +4474,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\GetTechnicianSchedule200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\GetTechnicianSchedule200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function getTechnicianSchedule($id, $from = null, $to = null, string $contentType = self::contentTypes['getTechnicianSchedule'][0])
     {
@@ -3248,7 +4494,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\GetTechnicianSchedule200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\GetTechnicianSchedule200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTechnicianScheduleWithHttpInfo($id, $from = null, $to = null, string $contentType = self::contentTypes['getTechnicianSchedule'][0])
     {
@@ -3333,6 +4579,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3475,6 +4748,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -3711,7 +4992,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListCrewCandidates200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListCrewCandidates200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listCrewCandidates($id, $include_buddies = null, $include_vehicle = null, $force_lead_id = null, string $contentType = self::contentTypes['listCrewCandidates'][0])
     {
@@ -3732,7 +5013,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListCrewCandidates200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListCrewCandidates200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCrewCandidatesWithHttpInfo($id, $include_buddies = null, $include_vehicle = null, $force_lead_id = null, string $contentType = self::contentTypes['listCrewCandidates'][0])
     {
@@ -3817,6 +5098,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3986,6 +5294,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -4763,7 +6079,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListJobRequestBookingWindows200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListJobRequestBookingWindows200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listJobRequestBookingWindows($x_timezone, $from = null, $to = null, string $contentType = self::contentTypes['listJobRequestBookingWindows'][0])
     {
@@ -4783,7 +6099,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListJobRequestBookingWindows200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListJobRequestBookingWindows200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listJobRequestBookingWindowsWithHttpInfo($x_timezone, $from = null, $to = null, string $contentType = self::contentTypes['listJobRequestBookingWindows'][0])
     {
@@ -4868,6 +6184,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4983,6 +6326,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -5211,7 +6562,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListJobRequestChanges200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListJobRequestChanges200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listJobRequestChanges($status_keys = null, $priority = null, $customer_id = null, $technician_id = null, $scheduled_from = null, $scheduled_to = null, $since = null, $limit = null, string $contentType = self::contentTypes['listJobRequestChanges'][0])
     {
@@ -5236,7 +6587,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListJobRequestChanges200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListJobRequestChanges200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listJobRequestChangesWithHttpInfo($status_keys = null, $priority = null, $customer_id = null, $technician_id = null, $scheduled_from = null, $scheduled_to = null, $since = null, $limit = null, string $contentType = self::contentTypes['listJobRequestChanges'][0])
     {
@@ -5321,6 +6672,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5436,6 +6814,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -5724,6 +7110,8 @@ class JobRequestBusinessApi
      * @param  string|null $service_area_id Service-area UUID (board zone filter) (optional)
      * @param  string|null $scheduled_from Filter from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to) (optional)
      * @param  string|null $scheduled_to Filter to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
+     * @param  string|null $completed_from Filter by completion time from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to). Counts jobs by when they were completed regardless of reschedules. (optional)
+     * @param  string|null $completed_to Filter by completion time to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
      * @param  string|null $q Search short_code or description (case-insensitive, partial match) (optional)
      * @param  string|null $sort Sort key: created_at:desc (default) | created_at:asc | scheduled_at:asc | scheduled_at:desc | priority:asc (P0 first) | priority:desc (optional)
      * @param  int|null $page Page number (optional)
@@ -5732,11 +7120,11 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListJobRequests200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListJobRequests200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
-    public function listJobRequests($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
+    public function listJobRequests($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $completed_from = null, $completed_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
     {
-        list($response) = $this->listJobRequestsWithHttpInfo($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $q, $sort, $page, $limit, $contentType);
+        list($response) = $this->listJobRequestsWithHttpInfo($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $completed_from, $completed_to, $q, $sort, $page, $limit, $contentType);
         return $response;
     }
 
@@ -5753,6 +7141,8 @@ class JobRequestBusinessApi
      * @param  string|null $service_area_id Service-area UUID (board zone filter) (optional)
      * @param  string|null $scheduled_from Filter from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to) (optional)
      * @param  string|null $scheduled_to Filter to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
+     * @param  string|null $completed_from Filter by completion time from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to). Counts jobs by when they were completed regardless of reschedules. (optional)
+     * @param  string|null $completed_to Filter by completion time to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
      * @param  string|null $q Search short_code or description (case-insensitive, partial match) (optional)
      * @param  string|null $sort Sort key: created_at:desc (default) | created_at:asc | scheduled_at:asc | scheduled_at:desc | priority:asc (P0 first) | priority:desc (optional)
      * @param  int|null $page Page number (optional)
@@ -5761,11 +7151,11 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListJobRequests200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListJobRequests200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listJobRequestsWithHttpInfo($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
+    public function listJobRequestsWithHttpInfo($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $completed_from = null, $completed_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
     {
-        $request = $this->listJobRequestsRequest($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $q, $sort, $page, $limit, $contentType);
+        $request = $this->listJobRequestsRequest($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $completed_from, $completed_to, $q, $sort, $page, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5846,6 +7236,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5968,6 +7385,14 @@ class JobRequestBusinessApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -5994,6 +7419,8 @@ class JobRequestBusinessApi
      * @param  string|null $service_area_id Service-area UUID (board zone filter) (optional)
      * @param  string|null $scheduled_from Filter from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to) (optional)
      * @param  string|null $scheduled_to Filter to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
+     * @param  string|null $completed_from Filter by completion time from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to). Counts jobs by when they were completed regardless of reschedules. (optional)
+     * @param  string|null $completed_to Filter by completion time to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
      * @param  string|null $q Search short_code or description (case-insensitive, partial match) (optional)
      * @param  string|null $sort Sort key: created_at:desc (default) | created_at:asc | scheduled_at:asc | scheduled_at:desc | priority:asc (P0 first) | priority:desc (optional)
      * @param  int|null $page Page number (optional)
@@ -6003,9 +7430,9 @@ class JobRequestBusinessApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listJobRequestsAsync($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
+    public function listJobRequestsAsync($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $completed_from = null, $completed_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
     {
-        return $this->listJobRequestsAsyncWithHttpInfo($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $q, $sort, $page, $limit, $contentType)
+        return $this->listJobRequestsAsyncWithHttpInfo($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $completed_from, $completed_to, $q, $sort, $page, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6026,6 +7453,8 @@ class JobRequestBusinessApi
      * @param  string|null $service_area_id Service-area UUID (board zone filter) (optional)
      * @param  string|null $scheduled_from Filter from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to) (optional)
      * @param  string|null $scheduled_to Filter to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
+     * @param  string|null $completed_from Filter by completion time from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to). Counts jobs by when they were completed regardless of reschedules. (optional)
+     * @param  string|null $completed_to Filter by completion time to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
      * @param  string|null $q Search short_code or description (case-insensitive, partial match) (optional)
      * @param  string|null $sort Sort key: created_at:desc (default) | created_at:asc | scheduled_at:asc | scheduled_at:desc | priority:asc (P0 first) | priority:desc (optional)
      * @param  int|null $page Page number (optional)
@@ -6035,10 +7464,10 @@ class JobRequestBusinessApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listJobRequestsAsyncWithHttpInfo($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
+    public function listJobRequestsAsyncWithHttpInfo($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $completed_from = null, $completed_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
     {
         $returnType = '\Crisphive\Model\ListJobRequests200Response';
-        $request = $this->listJobRequestsRequest($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $q, $sort, $page, $limit, $contentType);
+        $request = $this->listJobRequestsRequest($status_keys, $status, $priority, $customer_id, $technician_id, $service_area_id, $scheduled_from, $scheduled_to, $completed_from, $completed_to, $q, $sort, $page, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6087,6 +7516,8 @@ class JobRequestBusinessApi
      * @param  string|null $service_area_id Service-area UUID (board zone filter) (optional)
      * @param  string|null $scheduled_from Filter from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to) (optional)
      * @param  string|null $scheduled_to Filter to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
+     * @param  string|null $completed_from Filter by completion time from (YYYY-MM-DD &#x3D; start of that day in the business timezone, or RFC3339); range is [from, to). Counts jobs by when they were completed regardless of reschedules. (optional)
+     * @param  string|null $completed_to Filter by completion time to (YYYY-MM-DD &#x3D; end of that day in the business timezone, or RFC3339), exclusive (optional)
      * @param  string|null $q Search short_code or description (case-insensitive, partial match) (optional)
      * @param  string|null $sort Sort key: created_at:desc (default) | created_at:asc | scheduled_at:asc | scheduled_at:desc | priority:asc (P0 first) | priority:desc (optional)
      * @param  int|null $page Page number (optional)
@@ -6096,8 +7527,10 @@ class JobRequestBusinessApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listJobRequestsRequest($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
+    public function listJobRequestsRequest($status_keys = null, $status = null, $priority = null, $customer_id = null, $technician_id = null, $service_area_id = null, $scheduled_from = null, $scheduled_to = null, $completed_from = null, $completed_to = null, $q = null, $sort = null, $page = null, $limit = null, string $contentType = self::contentTypes['listJobRequests'][0])
     {
+
+
 
 
 
@@ -6186,6 +7619,24 @@ class JobRequestBusinessApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $scheduled_to,
             'scheduled_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $completed_from,
+            'completed_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $completed_to,
+            'completed_to', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -6299,7 +7750,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListMatchingSlots200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListMatchingSlots200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listMatchingSlots($id, $step_minutes = null, string $contentType = self::contentTypes['listMatchingSlots'][0])
     {
@@ -6318,7 +7769,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListMatchingSlots200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListMatchingSlots200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listMatchingSlotsWithHttpInfo($id, $step_minutes = null, string $contentType = self::contentTypes['listMatchingSlots'][0])
     {
@@ -6403,6 +7854,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6545,6 +8023,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -6770,7 +8256,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListNearbyTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListNearbyTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listNearbyTechnicians($lat, $lng, $at = null, $duration_minutes = null, $skill_ids = null, $limit = null, string $contentType = self::contentTypes['listNearbyTechnicians'][0])
     {
@@ -6793,7 +8279,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListNearbyTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListNearbyTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listNearbyTechniciansWithHttpInfo($lat, $lng, $at = null, $duration_minutes = null, $skill_ids = null, $limit = null, string $contentType = self::contentTypes['listNearbyTechnicians'][0])
     {
@@ -6878,6 +8364,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6993,6 +8506,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -7248,6 +8769,527 @@ class JobRequestBusinessApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation previewAbsenceResolve
+     *
+     * Preview re-staffing a technician&#39;s whole day (sick call)
+     *
+     * @param  \Crisphive\Model\JobRequestAbsencePreviewRequest $job_request_absence_preview_request absent technician + date range (+ optional job subset) (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Crisphive\Model\CommitAbsenceResolve200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     */
+    public function previewAbsenceResolve($job_request_absence_preview_request, string $contentType = self::contentTypes['previewAbsenceResolve'][0])
+    {
+        list($response) = $this->previewAbsenceResolveWithHttpInfo($job_request_absence_preview_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation previewAbsenceResolveWithHttpInfo
+     *
+     * Preview re-staffing a technician&#39;s whole day (sick call)
+     *
+     * @param  \Crisphive\Model\JobRequestAbsencePreviewRequest $job_request_absence_preview_request absent technician + date range (+ optional job subset) (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Crisphive\Model\CommitAbsenceResolve200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function previewAbsenceResolveWithHttpInfo($job_request_absence_preview_request, string $contentType = self::contentTypes['previewAbsenceResolve'][0])
+    {
+        $request = $this->previewAbsenceResolveRequest($job_request_absence_preview_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crisphive\Model\CommitAbsenceResolve200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\CommitAbsenceResolve200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\CommitAbsenceResolve200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\Crisphive\Model\CommitAbsenceResolve200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\CommitAbsenceResolve200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation previewAbsenceResolveAsync
+     *
+     * Preview re-staffing a technician&#39;s whole day (sick call)
+     *
+     * @param  \Crisphive\Model\JobRequestAbsencePreviewRequest $job_request_absence_preview_request absent technician + date range (+ optional job subset) (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function previewAbsenceResolveAsync($job_request_absence_preview_request, string $contentType = self::contentTypes['previewAbsenceResolve'][0])
+    {
+        return $this->previewAbsenceResolveAsyncWithHttpInfo($job_request_absence_preview_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation previewAbsenceResolveAsyncWithHttpInfo
+     *
+     * Preview re-staffing a technician&#39;s whole day (sick call)
+     *
+     * @param  \Crisphive\Model\JobRequestAbsencePreviewRequest $job_request_absence_preview_request absent technician + date range (+ optional job subset) (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function previewAbsenceResolveAsyncWithHttpInfo($job_request_absence_preview_request, string $contentType = self::contentTypes['previewAbsenceResolve'][0])
+    {
+        $returnType = '\Crisphive\Model\CommitAbsenceResolve200Response';
+        $request = $this->previewAbsenceResolveRequest($job_request_absence_preview_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'previewAbsenceResolve'
+     *
+     * @param  \Crisphive\Model\JobRequestAbsencePreviewRequest $job_request_absence_preview_request absent technician + date range (+ optional job subset) (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewAbsenceResolve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function previewAbsenceResolveRequest($job_request_absence_preview_request, string $contentType = self::contentTypes['previewAbsenceResolve'][0])
+    {
+
+        // verify the required parameter 'job_request_absence_preview_request' is set
+        if ($job_request_absence_preview_request === null || (is_array($job_request_absence_preview_request) && count($job_request_absence_preview_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $job_request_absence_preview_request when calling previewAbsenceResolve'
+            );
+        }
+
+
+        $resourcePath = '/job-requests/absence/preview';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($job_request_absence_preview_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($job_request_absence_preview_request));
+            } else {
+                $httpBody = $job_request_absence_preview_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (Crisphive secret key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -8327,7 +10369,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function quoteJobRequest($id, $job_request_quote_request, string $contentType = self::contentTypes['quoteJobRequest'][0])
     {
@@ -8346,7 +10388,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function quoteJobRequestWithHttpInfo($id, $job_request_quote_request, string $contentType = self::contentTypes['quoteJobRequest'][0])
     {
@@ -8431,6 +10473,33 @@ class JobRequestBusinessApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -8600,6 +10669,14 @@ class JobRequestBusinessApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',

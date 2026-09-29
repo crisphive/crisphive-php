@@ -60,6 +60,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => 'object',
         'business_id' => 'string',
         'city' => 'string',
+        'country' => 'string',
         'county' => 'string',
         'created_at' => '\DateTime',
         'description' => 'string',
@@ -67,6 +68,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'string',
         'name' => 'string',
         'postal_code' => 'string',
+        'state_province' => 'string',
         'updated_at' => '\DateTime'
     ];
 
@@ -81,6 +83,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => null,
         'business_id' => 'uuid',
         'city' => null,
+        'country' => null,
         'county' => null,
         'created_at' => 'date-time',
         'description' => null,
@@ -88,6 +91,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'uuid',
         'name' => null,
         'postal_code' => null,
+        'state_province' => null,
         'updated_at' => 'date-time'
     ];
 
@@ -100,6 +104,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => false,
         'business_id' => false,
         'city' => false,
+        'country' => false,
         'county' => false,
         'created_at' => false,
         'description' => false,
@@ -107,6 +112,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => false,
         'name' => false,
         'postal_code' => false,
+        'state_province' => false,
         'updated_at' => false
     ];
 
@@ -199,6 +205,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => 'boundary',
         'business_id' => 'business_id',
         'city' => 'city',
+        'country' => 'country',
         'county' => 'county',
         'created_at' => 'created_at',
         'description' => 'description',
@@ -206,6 +213,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'name' => 'name',
         'postal_code' => 'postal_code',
+        'state_province' => 'state_province',
         'updated_at' => 'updated_at'
     ];
 
@@ -218,6 +226,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => 'setBoundary',
         'business_id' => 'setBusinessId',
         'city' => 'setCity',
+        'country' => 'setCountry',
         'county' => 'setCounty',
         'created_at' => 'setCreatedAt',
         'description' => 'setDescription',
@@ -225,6 +234,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'name' => 'setName',
         'postal_code' => 'setPostalCode',
+        'state_province' => 'setStateProvince',
         'updated_at' => 'setUpdatedAt'
     ];
 
@@ -237,6 +247,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'boundary' => 'getBoundary',
         'business_id' => 'getBusinessId',
         'city' => 'getCity',
+        'country' => 'getCountry',
         'county' => 'getCounty',
         'created_at' => 'getCreatedAt',
         'description' => 'getDescription',
@@ -244,6 +255,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'name' => 'getName',
         'postal_code' => 'getPostalCode',
+        'state_province' => 'getStateProvince',
         'updated_at' => 'getUpdatedAt'
     ];
 
@@ -307,6 +319,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('boundary', $data ?? [], null);
         $this->setIfExists('business_id', $data ?? [], null);
         $this->setIfExists('city', $data ?? [], null);
+        $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('county', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
@@ -314,6 +327,7 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('postal_code', $data ?? [], null);
+        $this->setIfExists('state_province', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
 
@@ -436,6 +450,33 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable city cannot be null');
         }
         $this->container['city'] = $city;
+
+        return $this;
+    }
+
+    /**
+     * Gets country
+     *
+     * @return string|null
+     */
+    public function getCountry()
+    {
+        return $this->container['country'];
+    }
+
+    /**
+     * Sets country
+     *
+     * @param string|null $country Country for the area. Empty if unused.
+     *
+     * @return self
+     */
+    public function setCountry($country)
+    {
+        if (is_null($country)) {
+            throw new \InvalidArgumentException('non-nullable country cannot be null');
+        }
+        $this->container['country'] = $country;
 
         return $this;
     }
@@ -625,6 +666,33 @@ class ServiceArea implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable postal_code cannot be null');
         }
         $this->container['postal_code'] = $postal_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets state_province
+     *
+     * @return string|null
+     */
+    public function getStateProvince()
+    {
+        return $this->container['state_province'];
+    }
+
+    /**
+     * Sets state_province
+     *
+     * @param string|null $state_province State / province for the area. Empty if unused.
+     *
+     * @return self
+     */
+    public function setStateProvince($state_province)
+    {
+        if (is_null($state_province)) {
+            throw new \InvalidArgumentException('non-nullable state_province cannot be null');
+        }
+        $this->container['state_province'] = $state_province;
 
         return $this;
     }

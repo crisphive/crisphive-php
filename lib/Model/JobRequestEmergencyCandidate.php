@@ -65,7 +65,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => 'string',
         'total_moves' => 'int',
         'total_score' => 'float',
-        'travel_minutes' => 'float'
+        'travel_minutes' => 'float',
+        'warnings' => '\Crisphive\Model\JobRequestMoveWarning[]'
     ];
 
     /**
@@ -84,7 +85,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => 'uuid',
         'total_moves' => null,
         'total_score' => null,
-        'travel_minutes' => null
+        'travel_minutes' => null,
+        'warnings' => null
     ];
 
     /**
@@ -101,7 +103,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => false,
         'total_moves' => false,
         'total_score' => false,
-        'travel_minutes' => false
+        'travel_minutes' => false,
+        'warnings' => false
     ];
 
     /**
@@ -198,7 +201,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => 'technician_id',
         'total_moves' => 'total_moves',
         'total_score' => 'total_score',
-        'travel_minutes' => 'travel_minutes'
+        'travel_minutes' => 'travel_minutes',
+        'warnings' => 'warnings'
     ];
 
     /**
@@ -215,7 +219,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => 'setTechnicianId',
         'total_moves' => 'setTotalMoves',
         'total_score' => 'setTotalScore',
-        'travel_minutes' => 'setTravelMinutes'
+        'travel_minutes' => 'setTravelMinutes',
+        'warnings' => 'setWarnings'
     ];
 
     /**
@@ -232,7 +237,8 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         'technician_id' => 'getTechnicianId',
         'total_moves' => 'getTotalMoves',
         'total_score' => 'getTotalScore',
-        'travel_minutes' => 'getTravelMinutes'
+        'travel_minutes' => 'getTravelMinutes',
+        'warnings' => 'getWarnings'
     ];
 
     /**
@@ -301,6 +307,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('total_moves', $data ?? [], null);
         $this->setIfExists('total_score', $data ?? [], null);
         $this->setIfExists('travel_minutes', $data ?? [], null);
+        $this->setIfExists('warnings', $data ?? [], null);
     }
 
     /**
@@ -584,6 +591,33 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable travel_minutes cannot be null');
         }
         $this->container['travel_minutes'] = $travel_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets warnings
+     *
+     * @return \Crisphive\Model\JobRequestMoveWarning[]|null
+     */
+    public function getWarnings()
+    {
+        return $this->container['warnings'];
+    }
+
+    /**
+     * Sets warnings
+     *
+     * @param \Crisphive\Model\JobRequestMoveWarning[]|null $warnings Per-technician warnings, e.g. TIME_OFF_OVERLAP when this technician is on approved leave at the requested time (only reachable with after_hours_override, which stops leave from rejecting).
+     *
+     * @return self
+     */
+    public function setWarnings($warnings)
+    {
+        if (is_null($warnings)) {
+            throw new \InvalidArgumentException('non-nullable warnings cannot be null');
+        }
+        $this->container['warnings'] = $warnings;
 
         return $this;
     }

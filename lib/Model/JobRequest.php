@@ -73,6 +73,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => 'string',
         'deleted_at' => '\DateTime',
         'description' => 'string',
+        'distance_km' => 'float',
         'id' => 'string',
         'job_type_id' => 'string',
         'job_type_name' => 'string',
@@ -116,6 +117,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => null,
         'deleted_at' => 'date-time',
         'description' => null,
+        'distance_km' => null,
         'id' => 'uuid',
         'job_type_id' => 'uuid',
         'job_type_name' => null,
@@ -157,6 +159,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => false,
         'deleted_at' => false,
         'description' => false,
+        'distance_km' => false,
         'id' => false,
         'job_type_id' => false,
         'job_type_name' => false,
@@ -278,6 +281,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => 'customer_url',
         'deleted_at' => 'deleted_at',
         'description' => 'description',
+        'distance_km' => 'distance_km',
         'id' => 'id',
         'job_type_id' => 'job_type_id',
         'job_type_name' => 'job_type_name',
@@ -319,6 +323,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => 'setCustomerUrl',
         'deleted_at' => 'setDeletedAt',
         'description' => 'setDescription',
+        'distance_km' => 'setDistanceKm',
         'id' => 'setId',
         'job_type_id' => 'setJobTypeId',
         'job_type_name' => 'setJobTypeName',
@@ -360,6 +365,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'customer_url' => 'getCustomerUrl',
         'deleted_at' => 'getDeletedAt',
         'description' => 'getDescription',
+        'distance_km' => 'getDistanceKm',
         'id' => 'getId',
         'job_type_id' => 'getJobTypeId',
         'job_type_name' => 'getJobTypeName',
@@ -471,6 +477,7 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('customer_url', $data ?? [], null);
         $this->setIfExists('deleted_at', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('distance_km', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('job_type_id', $data ?? [], null);
         $this->setIfExists('job_type_name', $data ?? [], null);
@@ -969,6 +976,33 @@ class JobRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable description cannot be null');
         }
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets distance_km
+     *
+     * @return float|null
+     */
+    public function getDistanceKm()
+    {
+        return $this->container['distance_km'];
+    }
+
+    /**
+     * Sets distance_km
+     *
+     * @param float|null $distance_km Driving distance from the technician's start location to the job site, in kilometres. Detail reads only — omitted when unknown. Named _km to match distance_km on the nearby-technician and emergency-candidate DTOs.
+     *
+     * @return self
+     */
+    public function setDistanceKm($distance_km)
+    {
+        if (is_null($distance_km)) {
+            throw new \InvalidArgumentException('non-nullable distance_km cannot be null');
+        }
+        $this->container['distance_km'] = $distance_km;
 
         return $this;
     }

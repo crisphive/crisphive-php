@@ -57,6 +57,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override' => 'bool',
         'mode' => 'string',
         'start_at' => 'string',
         'technician_id' => 'string'
@@ -70,6 +71,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override' => null,
         'mode' => null,
         'start_at' => null,
         'technician_id' => 'uuid'
@@ -81,6 +83,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override' => false,
         'mode' => false,
         'start_at' => false,
         'technician_id' => false
@@ -172,6 +175,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override' => 'after_hours_override',
         'mode' => 'mode',
         'start_at' => 'start_at',
         'technician_id' => 'technician_id'
@@ -183,6 +187,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override' => 'setAfterHoursOverride',
         'mode' => 'setMode',
         'start_at' => 'setStartAt',
         'technician_id' => 'setTechnicianId'
@@ -194,6 +199,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override' => 'getAfterHoursOverride',
         'mode' => 'getMode',
         'start_at' => 'getStartAt',
         'technician_id' => 'getTechnicianId'
@@ -271,6 +277,7 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('mode', $data ?? [], null);
         $this->setIfExists('start_at', $data ?? [], null);
         $this->setIfExists('technician_id', $data ?? [], null);
@@ -335,6 +342,33 @@ class JobRequestMovePreviewReq implements ModelInterface, ArrayAccess, \JsonSeri
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverride()
+    {
+        return $this->container['after_hours_override'];
+    }
+
+    /**
+     * Sets after_hours_override
+     *
+     * @param bool|null $after_hours_override AfterHoursOverride — drop the non-working-day rejection for a P0 whose technician the coordinator has already phoned. P0 only (JOB_REQUEST_AFTER_HOURS_REQUIRES_P0 otherwise), and the preview then carries an AFTER_HOURS warning. Commit must repeat what the preview was run with.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverride($after_hours_override)
+    {
+        if (is_null($after_hours_override)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override cannot be null');
+        }
+        $this->container['after_hours_override'] = $after_hours_override;
+
+        return $this;
+    }
 
     /**
      * Gets mode

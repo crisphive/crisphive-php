@@ -63,6 +63,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'string',
         'preferred_technician_id' => 'string',
         'service_area_id' => 'string',
+        'sms_opt_in' => 'bool',
         'tier' => 'string',
         'uid' => 'string'
     ];
@@ -81,6 +82,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => null,
         'preferred_technician_id' => 'uuid',
         'service_area_id' => 'uuid',
+        'sms_opt_in' => null,
         'tier' => null,
         'uid' => null
     ];
@@ -97,6 +99,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => false,
         'preferred_technician_id' => false,
         'service_area_id' => false,
+        'sms_opt_in' => false,
         'tier' => false,
         'uid' => false
     ];
@@ -193,6 +196,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'phone',
         'preferred_technician_id' => 'preferred_technician_id',
         'service_area_id' => 'service_area_id',
+        'sms_opt_in' => 'sms_opt_in',
         'tier' => 'tier',
         'uid' => 'uid'
     ];
@@ -209,6 +213,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'setPhone',
         'preferred_technician_id' => 'setPreferredTechnicianId',
         'service_area_id' => 'setServiceAreaId',
+        'sms_opt_in' => 'setSmsOptIn',
         'tier' => 'setTier',
         'uid' => 'setUid'
     ];
@@ -225,6 +230,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'getPhone',
         'preferred_technician_id' => 'getPreferredTechnicianId',
         'service_area_id' => 'getServiceAreaId',
+        'sms_opt_in' => 'getSmsOptIn',
         'tier' => 'getTier',
         'uid' => 'getUid'
     ];
@@ -307,6 +313,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('preferred_technician_id', $data ?? [], null);
         $this->setIfExists('service_area_id', $data ?? [], null);
+        $this->setIfExists('sms_opt_in', $data ?? [], null);
         $this->setIfExists('tier', $data ?? [], null);
         $this->setIfExists('uid', $data ?? [], null);
     }
@@ -475,7 +482,7 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets phone
      *
-     * @param string|null $phone Phone number. Optional, but at least one of phone/email is required; 10–20 chars.
+     * @param string|null $phone Phone number in E.164 international format: a leading `+` and the country code, e.g. `+16135550188`. A bare national number (`6135550188`) is REJECTED with PHONE_INVALID — there is no default region to guess the country from. Separators (spaces, dashes, parentheses) are stripped before validation. Optional, but at least one of phone/email is required; 10–20 chars.
      *
      * @return self
      */
@@ -543,6 +550,33 @@ class CustomerCreateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable service_area_id cannot be null');
         }
         $this->container['service_area_id'] = $service_area_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_opt_in
+     *
+     * @return bool|null
+     */
+    public function getSmsOptIn()
+    {
+        return $this->container['sms_opt_in'];
+    }
+
+    /**
+     * Sets sms_opt_in
+     *
+     * @param bool|null $sms_opt_in SMS consent: set true ONLY when the customer explicitly agreed to receive SMS (e.g. ticked a non-pre-checked consent box, or gave verbal/written consent you keep a record of). SMS notifications are suppressed while false.
+     *
+     * @return self
+     */
+    public function setSmsOptIn($sms_opt_in)
+    {
+        if (is_null($sms_opt_in)) {
+            throw new \InvalidArgumentException('non-nullable sms_opt_in cannot be null');
+        }
+        $this->container['sms_opt_in'] = $sms_opt_in;
 
         return $this;
     }

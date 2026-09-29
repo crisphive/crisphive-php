@@ -680,14 +680,14 @@ class TechnicianApi
     /**
      * Operation deleteTechnician
      *
-     * Remove a technician
+     * Remove a technician from the business
      *
      * @param  string $id Technician ID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTechnician'] to see the possible values for this operation
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function deleteTechnician($id, string $contentType = self::contentTypes['deleteTechnician'][0])
     {
@@ -698,14 +698,14 @@ class TechnicianApi
     /**
      * Operation deleteTechnicianWithHttpInfo
      *
-     * Remove a technician
+     * Remove a technician from the business
      *
      * @param  string $id Technician ID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTechnician'] to see the possible values for this operation
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTechnicianWithHttpInfo($id, string $contentType = self::contentTypes['deleteTechnician'][0])
     {
@@ -763,6 +763,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -931,6 +958,14 @@ class TechnicianApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -963,7 +998,7 @@ class TechnicianApi
     /**
      * Operation deleteTechnicianAsync
      *
-     * Remove a technician
+     * Remove a technician from the business
      *
      * @param  string $id Technician ID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTechnician'] to see the possible values for this operation
@@ -984,7 +1019,7 @@ class TechnicianApi
     /**
      * Operation deleteTechnicianAsyncWithHttpInfo
      *
-     * Remove a technician
+     * Remove a technician from the business
      *
      * @param  string $id Technician ID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTechnician'] to see the possible values for this operation
@@ -1139,7 +1174,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\GetTechnician200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\GetTechnician200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function getTechnician($id, string $contentType = self::contentTypes['getTechnician'][0])
     {
@@ -1157,7 +1192,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\GetTechnician200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\GetTechnician200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTechnicianWithHttpInfo($id, string $contentType = self::contentTypes['getTechnician'][0])
     {
@@ -1215,6 +1250,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1349,6 +1411,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -1562,7 +1632,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ListTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ListTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function listTechnicians($page = null, $limit = null, $status = null, $assignment_tier = null, $keyword = null, $sort = null, $since = null, string $contentType = self::contentTypes['listTechnicians'][0])
     {
@@ -1586,7 +1656,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ListTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ListTechnicians200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTechniciansWithHttpInfo($page = null, $limit = null, $status = null, $assignment_tier = null, $keyword = null, $sort = null, $since = null, string $contentType = self::contentTypes['listTechnicians'][0])
     {
@@ -1671,6 +1741,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1786,6 +1883,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -2059,7 +2164,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function replaceTechnicianBuddies($id, $technician_buddies_request, string $contentType = self::contentTypes['replaceTechnicianBuddies'][0])
     {
@@ -2078,7 +2183,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function replaceTechnicianBuddiesWithHttpInfo($id, $technician_buddies_request, string $contentType = self::contentTypes['replaceTechnicianBuddies'][0])
     {
@@ -2163,6 +2268,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2305,6 +2437,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -2530,7 +2670,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function replaceTechnicianLeads($id, $technician_leads_request, string $contentType = self::contentTypes['replaceTechnicianLeads'][0])
     {
@@ -2549,7 +2689,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function replaceTechnicianLeadsWithHttpInfo($id, $technician_leads_request, string $contentType = self::contentTypes['replaceTechnicianLeads'][0])
     {
@@ -2634,6 +2774,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2776,6 +2943,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -3001,7 +3176,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ReplaceTechnicianServiceAreas200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ReplaceTechnicianServiceAreas200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function replaceTechnicianServiceAreas($id, $technician_service_areas_request, string $contentType = self::contentTypes['replaceTechnicianServiceAreas'][0])
     {
@@ -3020,7 +3195,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ReplaceTechnicianServiceAreas200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ReplaceTechnicianServiceAreas200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function replaceTechnicianServiceAreasWithHttpInfo($id, $technician_service_areas_request, string $contentType = self::contentTypes['replaceTechnicianServiceAreas'][0])
     {
@@ -3105,6 +3280,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3247,6 +3449,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',
@@ -3472,7 +3682,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function replaceTechnicianVehicles($id, $technician_vehicles_request, string $contentType = self::contentTypes['replaceTechnicianVehicles'][0])
     {
@@ -3491,7 +3701,7 @@ class TechnicianApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function replaceTechnicianVehiclesWithHttpInfo($id, $technician_vehicles_request, string $contentType = self::contentTypes['replaceTechnicianVehicles'][0])
     {
@@ -3576,6 +3786,33 @@ class TechnicianApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3718,6 +3955,14 @@ class TechnicianApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crisphive\Model\ResponseEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Crisphive\Model\ResponseEnvelope',

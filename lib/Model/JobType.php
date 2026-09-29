@@ -59,7 +59,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'business_id' => 'string',
         'created_at' => '\DateTime',
+        'default_demobilization_minutes' => 'int',
+        'default_duration_minutes' => 'int',
+        'default_mobilization_minutes' => 'int',
         'id' => 'string',
+        'is_default' => 'bool',
         'is_system' => 'bool',
         'name' => 'string',
         'status' => 'string',
@@ -76,7 +80,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'business_id' => 'uuid',
         'created_at' => 'date-time',
+        'default_demobilization_minutes' => null,
+        'default_duration_minutes' => null,
+        'default_mobilization_minutes' => null,
         'id' => 'uuid',
+        'is_default' => null,
         'is_system' => null,
         'name' => null,
         'status' => null,
@@ -91,7 +99,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'business_id' => false,
         'created_at' => false,
+        'default_demobilization_minutes' => false,
+        'default_duration_minutes' => false,
+        'default_mobilization_minutes' => false,
         'id' => false,
+        'is_default' => false,
         'is_system' => false,
         'name' => false,
         'status' => false,
@@ -186,7 +198,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'business_id' => 'business_id',
         'created_at' => 'created_at',
+        'default_demobilization_minutes' => 'default_demobilization_minutes',
+        'default_duration_minutes' => 'default_duration_minutes',
+        'default_mobilization_minutes' => 'default_mobilization_minutes',
         'id' => 'id',
+        'is_default' => 'is_default',
         'is_system' => 'is_system',
         'name' => 'name',
         'status' => 'status',
@@ -201,7 +217,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'business_id' => 'setBusinessId',
         'created_at' => 'setCreatedAt',
+        'default_demobilization_minutes' => 'setDefaultDemobilizationMinutes',
+        'default_duration_minutes' => 'setDefaultDurationMinutes',
+        'default_mobilization_minutes' => 'setDefaultMobilizationMinutes',
         'id' => 'setId',
+        'is_default' => 'setIsDefault',
         'is_system' => 'setIsSystem',
         'name' => 'setName',
         'status' => 'setStatus',
@@ -216,7 +236,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'business_id' => 'getBusinessId',
         'created_at' => 'getCreatedAt',
+        'default_demobilization_minutes' => 'getDefaultDemobilizationMinutes',
+        'default_duration_minutes' => 'getDefaultDurationMinutes',
+        'default_mobilization_minutes' => 'getDefaultMobilizationMinutes',
         'id' => 'getId',
+        'is_default' => 'getIsDefault',
         'is_system' => 'getIsSystem',
         'name' => 'getName',
         'status' => 'getStatus',
@@ -297,7 +321,11 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('business_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
+        $this->setIfExists('default_demobilization_minutes', $data ?? [], null);
+        $this->setIfExists('default_duration_minutes', $data ?? [], null);
+        $this->setIfExists('default_mobilization_minutes', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('is_default', $data ?? [], null);
         $this->setIfExists('is_system', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -410,6 +438,87 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets default_demobilization_minutes
+     *
+     * @return int|null
+     */
+    public function getDefaultDemobilizationMinutes()
+    {
+        return $this->container['default_demobilization_minutes'];
+    }
+
+    /**
+     * Sets default_demobilization_minutes
+     *
+     * @param int|null $default_demobilization_minutes Default demobilization minutes applied with the default duration. Absent = none.
+     *
+     * @return self
+     */
+    public function setDefaultDemobilizationMinutes($default_demobilization_minutes)
+    {
+        if (is_null($default_demobilization_minutes)) {
+            throw new \InvalidArgumentException('non-nullable default_demobilization_minutes cannot be null');
+        }
+        $this->container['default_demobilization_minutes'] = $default_demobilization_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_duration_minutes
+     *
+     * @return int|null
+     */
+    public function getDefaultDurationMinutes()
+    {
+        return $this->container['default_duration_minutes'];
+    }
+
+    /**
+     * Sets default_duration_minutes
+     *
+     * @param int|null $default_duration_minutes Default work duration in minutes used when a quote omits job_duration_minutes. Absent = no default: a quote for this type must send a duration.
+     *
+     * @return self
+     */
+    public function setDefaultDurationMinutes($default_duration_minutes)
+    {
+        if (is_null($default_duration_minutes)) {
+            throw new \InvalidArgumentException('non-nullable default_duration_minutes cannot be null');
+        }
+        $this->container['default_duration_minutes'] = $default_duration_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_mobilization_minutes
+     *
+     * @return int|null
+     */
+    public function getDefaultMobilizationMinutes()
+    {
+        return $this->container['default_mobilization_minutes'];
+    }
+
+    /**
+     * Sets default_mobilization_minutes
+     *
+     * @param int|null $default_mobilization_minutes Default mobilization minutes applied with the default duration. Absent = none.
+     *
+     * @return self
+     */
+    public function setDefaultMobilizationMinutes($default_mobilization_minutes)
+    {
+        if (is_null($default_mobilization_minutes)) {
+            throw new \InvalidArgumentException('non-nullable default_mobilization_minutes cannot be null');
+        }
+        $this->container['default_mobilization_minutes'] = $default_mobilization_minutes;
+
+        return $this;
+    }
+
+    /**
      * Gets id
      *
      * @return string|null
@@ -437,6 +546,33 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets is_default
+     *
+     * @return bool|null
+     */
+    public function getIsDefault()
+    {
+        return $this->container['is_default'];
+    }
+
+    /**
+     * Sets is_default
+     *
+     * @param bool|null $is_default True for the business's DEFAULT job type (the seeded \"General\"): a job booked without a job_type_id gets it, and a job with no job type is quoted from its default bundle. It cannot be deleted or deactivated and its default duration cannot be cleared (it can be changed). Exactly one per business per environment (live and sandbox each have their own).
+     *
+     * @return self
+     */
+    public function setIsDefault($is_default)
+    {
+        if (is_null($is_default)) {
+            throw new \InvalidArgumentException('non-nullable is_default cannot be null');
+        }
+        $this->container['is_default'] = $is_default;
+
+        return $this;
+    }
+
+    /**
      * Gets is_system
      *
      * @return bool|null
@@ -449,7 +585,7 @@ class JobType implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_system
      *
-     * @param bool|null $is_system True for platform-seeded system rows, which cannot be modified or deleted.
+     * @param bool|null $is_system True for platform-seeded system rows: their name and status cannot be modified and they cannot be deleted; their default quote bundle is editable.
      *
      * @return self
      */

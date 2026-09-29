@@ -235,6 +235,7 @@ class JobRequestAttentionSummary implements ModelInterface, ArrayAccess, \JsonSe
     }
 
     public const REASON_ASSIGNMENT_BROKEN = 'assignment_broken';
+    public const REASON_CALENDAR_CONFLICT = 'calendar_conflict';
 
     /**
      * Gets allowable values of the enum
@@ -245,6 +246,7 @@ class JobRequestAttentionSummary implements ModelInterface, ArrayAccess, \JsonSe
     {
         return [
             self::REASON_ASSIGNMENT_BROKEN,
+            self::REASON_CALENDAR_CONFLICT,
         ];
     }
 

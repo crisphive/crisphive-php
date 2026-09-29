@@ -442,7 +442,7 @@ class JobRequestActionSummary implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets label
      *
-     * @param string|null $label Action label, resolved to the request locale.
+     * @param string|null $label Action label as authored on the workflow (canonical; NOT resolved to the request locale).
      *
      * @return self
      */

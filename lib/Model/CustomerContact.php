@@ -60,8 +60,10 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'address' => '\Crisphive\Model\CustomerAddress',
         'email' => 'string',
         'phone' => 'string',
-        'preferred_technician' => '\Crisphive\Model\Technician',
-        'service_area' => '\Crisphive\Model\ServiceArea'
+        'preferred_technician' => '\Crisphive\Model\CustomerTechnicianRef',
+        'service_area' => '\Crisphive\Model\CustomerServiceAreaRef',
+        'sms_opt_in' => 'bool',
+        'sms_opt_in_at' => '\DateTime'
     ];
 
     /**
@@ -76,7 +78,9 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => null,
         'phone' => null,
         'preferred_technician' => null,
-        'service_area' => null
+        'service_area' => null,
+        'sms_opt_in' => null,
+        'sms_opt_in_at' => 'date-time'
     ];
 
     /**
@@ -89,7 +93,9 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => false,
         'phone' => false,
         'preferred_technician' => false,
-        'service_area' => false
+        'service_area' => false,
+        'sms_opt_in' => false,
+        'sms_opt_in_at' => false
     ];
 
     /**
@@ -182,7 +188,9 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'email',
         'phone' => 'phone',
         'preferred_technician' => 'preferred_technician',
-        'service_area' => 'service_area'
+        'service_area' => 'service_area',
+        'sms_opt_in' => 'sms_opt_in',
+        'sms_opt_in_at' => 'sms_opt_in_at'
     ];
 
     /**
@@ -195,7 +203,9 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'setEmail',
         'phone' => 'setPhone',
         'preferred_technician' => 'setPreferredTechnician',
-        'service_area' => 'setServiceArea'
+        'service_area' => 'setServiceArea',
+        'sms_opt_in' => 'setSmsOptIn',
+        'sms_opt_in_at' => 'setSmsOptInAt'
     ];
 
     /**
@@ -208,7 +218,9 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'getEmail',
         'phone' => 'getPhone',
         'preferred_technician' => 'getPreferredTechnician',
-        'service_area' => 'getServiceArea'
+        'service_area' => 'getServiceArea',
+        'sms_opt_in' => 'getSmsOptIn',
+        'sms_opt_in_at' => 'getSmsOptInAt'
     ];
 
     /**
@@ -273,6 +285,8 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('preferred_technician', $data ?? [], null);
         $this->setIfExists('service_area', $data ?? [], null);
+        $this->setIfExists('sms_opt_in', $data ?? [], null);
+        $this->setIfExists('sms_opt_in_at', $data ?? [], null);
     }
 
     /**
@@ -401,7 +415,7 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets preferred_technician
      *
-     * @return \Crisphive\Model\Technician|null
+     * @return \Crisphive\Model\CustomerTechnicianRef|null
      */
     public function getPreferredTechnician()
     {
@@ -411,7 +425,7 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets preferred_technician
      *
-     * @param \Crisphive\Model\Technician|null $preferred_technician The technician this customer prefers, if one is set; otherwise null.
+     * @param \Crisphive\Model\CustomerTechnicianRef|null $preferred_technician The technician this customer prefers, if one is set; otherwise null.
      *
      * @return self
      */
@@ -428,7 +442,7 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets service_area
      *
-     * @return \Crisphive\Model\ServiceArea|null
+     * @return \Crisphive\Model\CustomerServiceAreaRef|null
      */
     public function getServiceArea()
     {
@@ -438,7 +452,7 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets service_area
      *
-     * @param \Crisphive\Model\ServiceArea|null $service_area The service area this customer falls in, if resolved; otherwise null.
+     * @param \Crisphive\Model\CustomerServiceAreaRef|null $service_area The service area this customer falls in, if resolved; otherwise null.
      *
      * @return self
      */
@@ -448,6 +462,60 @@ class CustomerContact implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable service_area cannot be null');
         }
         $this->container['service_area'] = $service_area;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_opt_in
+     *
+     * @return bool|null
+     */
+    public function getSmsOptIn()
+    {
+        return $this->container['sms_opt_in'];
+    }
+
+    /**
+     * Sets sms_opt_in
+     *
+     * @param bool|null $sms_opt_in True when the customer has explicitly consented to receive SMS. SMS notifications to this customer are suppressed while false.
+     *
+     * @return self
+     */
+    public function setSmsOptIn($sms_opt_in)
+    {
+        if (is_null($sms_opt_in)) {
+            throw new \InvalidArgumentException('non-nullable sms_opt_in cannot be null');
+        }
+        $this->container['sms_opt_in'] = $sms_opt_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_opt_in_at
+     *
+     * @return \DateTime|null
+     */
+    public function getSmsOptInAt()
+    {
+        return $this->container['sms_opt_in_at'];
+    }
+
+    /**
+     * Sets sms_opt_in_at
+     *
+     * @param \DateTime|null $sms_opt_in_at When SMS consent was granted (RFC3339); null when sms_opt_in is false.
+     *
+     * @return self
+     */
+    public function setSmsOptInAt($sms_opt_in_at)
+    {
+        if (is_null($sms_opt_in_at)) {
+            throw new \InvalidArgumentException('non-nullable sms_opt_in_at cannot be null');
+        }
+        $this->container['sms_opt_in_at'] = $sms_opt_in_at;
 
         return $this;
     }

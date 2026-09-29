@@ -57,8 +57,9 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override' => 'bool',
         'arrival_window_minutes' => 'int',
-        'scheduled_at' => 'string',
+        'scheduled_at' => '\DateTime',
         'status_version' => 'int',
         'technician_id' => 'string'
     ];
@@ -71,8 +72,9 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override' => null,
         'arrival_window_minutes' => null,
-        'scheduled_at' => null,
+        'scheduled_at' => 'date-time',
         'status_version' => null,
         'technician_id' => 'uuid'
     ];
@@ -83,6 +85,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override' => false,
         'arrival_window_minutes' => false,
         'scheduled_at' => false,
         'status_version' => false,
@@ -175,6 +178,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override' => 'after_hours_override',
         'arrival_window_minutes' => 'arrival_window_minutes',
         'scheduled_at' => 'scheduled_at',
         'status_version' => 'status_version',
@@ -187,6 +191,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override' => 'setAfterHoursOverride',
         'arrival_window_minutes' => 'setArrivalWindowMinutes',
         'scheduled_at' => 'setScheduledAt',
         'status_version' => 'setStatusVersion',
@@ -199,6 +204,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override' => 'getAfterHoursOverride',
         'arrival_window_minutes' => 'getArrivalWindowMinutes',
         'scheduled_at' => 'getScheduledAt',
         'status_version' => 'getStatusVersion',
@@ -262,6 +268,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('arrival_window_minutes', $data ?? [], null);
         $this->setIfExists('scheduled_at', $data ?? [], null);
         $this->setIfExists('status_version', $data ?? [], null);
@@ -311,6 +318,33 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
 
 
     /**
+     * Gets after_hours_override
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverride()
+    {
+        return $this->container['after_hours_override'];
+    }
+
+    /**
+     * Sets after_hours_override
+     *
+     * @param bool|null $after_hours_override AfterHoursOverride (BUSINESS confirm only): schedule this P0 outside the technician's working hours or approved time-off — you have phoned them and they agreed. Requires priority p0, a single-person job, and technician_id. Double-booking, service area, required skills and the lead-tier rule still reject. Deliberately NOT a binding-tag rule: gin evaluates tags before the handler, which would make the three AFTER_HOURS codes unreachable.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverride($after_hours_override)
+    {
+        if (is_null($after_hours_override)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override cannot be null');
+        }
+        $this->container['after_hours_override'] = $after_hours_override;
+
+        return $this;
+    }
+
+    /**
      * Gets arrival_window_minutes
      *
      * @return int|null
@@ -340,7 +374,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets scheduled_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getScheduledAt()
     {
@@ -350,7 +384,7 @@ class JobRequestConfirmRequest implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets scheduled_at
      *
-     * @param string|null $scheduled_at Chosen start time — business-local naive datetime, no offset (the business_time.datetime value from the time-segments picker). The server converts to UTC using the job's business timezone.
+     * @param \DateTime|null $scheduled_at Chosen start time — business-local wall clock (the business_time.datetime value from the time-segments picker), converted to UTC against the job's business timezone. Seconds may be omitted and a space may replace the T. An offset is accepted only when it agrees with the business timezone; a disagreeing one is refused with JOB_REQUEST_INVALID_INPUT naming what it means locally.
      *
      * @return self
      */

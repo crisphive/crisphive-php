@@ -64,6 +64,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'string',
         'preferred_technician_id' => 'string',
         'service_area_id' => 'string',
+        'sms_opt_in' => 'bool',
         'status' => 'string',
         'tier' => 'string',
         'uid' => 'string'
@@ -84,6 +85,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => null,
         'preferred_technician_id' => 'uuid',
         'service_area_id' => 'uuid',
+        'sms_opt_in' => null,
         'status' => null,
         'tier' => null,
         'uid' => null
@@ -102,6 +104,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => false,
         'preferred_technician_id' => false,
         'service_area_id' => false,
+        'sms_opt_in' => false,
         'status' => false,
         'tier' => false,
         'uid' => false
@@ -200,6 +203,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'phone',
         'preferred_technician_id' => 'preferred_technician_id',
         'service_area_id' => 'service_area_id',
+        'sms_opt_in' => 'sms_opt_in',
         'status' => 'status',
         'tier' => 'tier',
         'uid' => 'uid'
@@ -218,6 +222,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'setPhone',
         'preferred_technician_id' => 'setPreferredTechnicianId',
         'service_area_id' => 'setServiceAreaId',
+        'sms_opt_in' => 'setSmsOptIn',
         'status' => 'setStatus',
         'tier' => 'setTier',
         'uid' => 'setUid'
@@ -236,6 +241,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'phone' => 'getPhone',
         'preferred_technician_id' => 'getPreferredTechnicianId',
         'service_area_id' => 'getServiceAreaId',
+        'sms_opt_in' => 'getSmsOptIn',
         'status' => 'getStatus',
         'tier' => 'getTier',
         'uid' => 'getUid'
@@ -335,6 +341,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('preferred_technician_id', $data ?? [], null);
         $this->setIfExists('service_area_id', $data ?? [], null);
+        $this->setIfExists('sms_opt_in', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('tier', $data ?? [], null);
         $this->setIfExists('uid', $data ?? [], null);
@@ -367,10 +374,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
-        if ($this->container['full_name'] === null) {
-            $invalidProperties[] = "'full_name' can't be null";
-        }
-        if ((mb_strlen($this->container['full_name']) > 255)) {
+        if (!is_null($this->container['full_name']) && (mb_strlen($this->container['full_name']) > 255)) {
             $invalidProperties[] = "invalid value for 'full_name', the character length must be smaller than or equal to 255.";
         }
 
@@ -432,7 +436,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets address
      *
-     * @param \Crisphive\Model\CustomerAddressRequest|null $address Postal address and coordinates.
+     * @param \Crisphive\Model\CustomerAddressRequest|null $address Postal address and coordinates. Omit the whole object to leave the stored address untouched; when present it REPLACES the address block.
      *
      * @return self
      */
@@ -459,7 +463,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets email
      *
-     * @param string|null $email Email address.
+     * @param string|null $email Email address. Omit to leave unchanged, \"\" to clear.
      *
      * @return self
      */
@@ -476,7 +480,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets full_name
      *
-     * @return string
+     * @return string|null
      */
     public function getFullName()
     {
@@ -486,7 +490,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets full_name
      *
-     * @param string $full_name Customer's full name. Required; max 255 chars.
+     * @param string|null $full_name Customer's full name. Omit to leave unchanged; an empty or blank value is ignored (a customer cannot be left nameless). Max 255 chars.
      *
      * @return self
      */
@@ -517,7 +521,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets notes
      *
-     * @param string|null $notes Free-form internal notes about the customer; max 4000 chars.
+     * @param string|null $notes Free-form internal notes about the customer. Omit to leave unchanged, \"\" to clear; max 4000 chars.
      *
      * @return self
      */
@@ -548,7 +552,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets phone
      *
-     * @param string|null $phone Phone number. 10–20 chars.
+     * @param string|null $phone Phone number in E.164 international format (`+16135550188`); a bare national number is rejected with PHONE_INVALID — see createCustomerReq.Phone. Omit to leave unchanged, \"\" to clear. 10–20 chars.
      *
      * @return self
      */
@@ -579,7 +583,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets preferred_technician_id
      *
-     * @param string|null $preferred_technician_id UUID of the technician this customer prefers. Must belong to this business.
+     * @param string|null $preferred_technician_id UUID of the technician this customer prefers. Omit to leave unchanged, \"\" to clear. Must belong to this business.
      *
      * @return self
      */
@@ -606,7 +610,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets service_area_id
      *
-     * @param string|null $service_area_id UUID of the service area for this customer. Must belong to this business.
+     * @param string|null $service_area_id UUID of the service area for this customer. Omit to leave unchanged, \"\" to clear. Must belong to this business.
      *
      * @return self
      */
@@ -616,6 +620,33 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable service_area_id cannot be null');
         }
         $this->container['service_area_id'] = $service_area_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_opt_in
+     *
+     * @return bool|null
+     */
+    public function getSmsOptIn()
+    {
+        return $this->container['sms_opt_in'];
+    }
+
+    /**
+     * Sets sms_opt_in
+     *
+     * @param bool|null $sms_opt_in SMS consent, tri-state: omit/null = leave unchanged; true = grant (only when the customer explicitly consented — the original consent timestamp is preserved); false = revoke (opt-out, stops SMS immediately).
+     *
+     * @return self
+     */
+    public function setSmsOptIn($sms_opt_in)
+    {
+        if (is_null($sms_opt_in)) {
+            throw new \InvalidArgumentException('non-nullable sms_opt_in cannot be null');
+        }
+        $this->container['sms_opt_in'] = $sms_opt_in;
 
         return $this;
     }
@@ -633,7 +664,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets status
      *
-     * @param string|null $status Lifecycle status.
+     * @param string|null $status Lifecycle status. Omit to leave unchanged; \"\" is ignored.
      *
      * @return self
      */
@@ -670,7 +701,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets tier
      *
-     * @param string|null $tier Loyalty tier.
+     * @param string|null $tier Loyalty tier. Omit to leave unchanged; \"\" is ignored (an enum has no empty member).
      *
      * @return self
      */
@@ -707,7 +738,7 @@ class CustomerUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets uid
      *
-     * @param string|null $uid Your external reference for this customer. Optional; max 32 chars.
+     * @param string|null $uid Your external reference for this customer. Omit to leave unchanged, \"\" to clear. Max 32 chars.
      *
      * @return self
      */

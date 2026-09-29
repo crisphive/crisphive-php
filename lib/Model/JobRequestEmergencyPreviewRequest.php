@@ -57,10 +57,11 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override' => 'bool',
         'displacement_mode' => 'string',
         'emergency_job_id' => 'string',
         'mode' => 'string',
-        'start_at' => 'string',
+        'start_at' => '\DateTime',
         'technician_id' => 'string'
     ];
 
@@ -72,10 +73,11 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override' => null,
         'displacement_mode' => null,
         'emergency_job_id' => 'uuid',
         'mode' => null,
-        'start_at' => null,
+        'start_at' => 'date-time',
         'technician_id' => 'uuid'
     ];
 
@@ -85,6 +87,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override' => false,
         'displacement_mode' => false,
         'emergency_job_id' => false,
         'mode' => false,
@@ -178,6 +181,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override' => 'after_hours_override',
         'displacement_mode' => 'displacement_mode',
         'emergency_job_id' => 'emergency_job_id',
         'mode' => 'mode',
@@ -191,6 +195,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override' => 'setAfterHoursOverride',
         'displacement_mode' => 'setDisplacementMode',
         'emergency_job_id' => 'setEmergencyJobId',
         'mode' => 'setMode',
@@ -204,6 +209,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override' => 'getAfterHoursOverride',
         'displacement_mode' => 'getDisplacementMode',
         'emergency_job_id' => 'getEmergencyJobId',
         'mode' => 'getMode',
@@ -298,6 +304,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('displacement_mode', $data ?? [], null);
         $this->setIfExists('emergency_job_id', $data ?? [], null);
         $this->setIfExists('mode', $data ?? [], null);
@@ -376,6 +383,33 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverride()
+    {
+        return $this->container['after_hours_override'];
+    }
+
+    /**
+     * Sets after_hours_override
+     *
+     * @param bool|null $after_hours_override Place this P0 outside working hours / approved time-off — you have phoned the technician and they agreed. Drops the non-working-day rejection; the response then carries an AFTER_HOURS warning. Double-booking, service area, required skills and the lead-tier rule still reject.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverride($after_hours_override)
+    {
+        if (is_null($after_hours_override)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override cannot be null');
+        }
+        $this->container['after_hours_override'] = $after_hours_override;
+
+        return $this;
+    }
 
     /**
      * Gets displacement_mode
@@ -481,7 +515,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
     /**
      * Gets start_at
      *
-     * @return string
+     * @return \DateTime
      */
     public function getStartAt()
     {
@@ -491,7 +525,7 @@ class JobRequestEmergencyPreviewRequest implements ModelInterface, ArrayAccess, 
     /**
      * Sets start_at
      *
-     * @param string $start_at Desired start — business-local naive datetime, no offset. Must be in the future.
+     * @param \DateTime $start_at Desired start — business-local wall clock. Seconds may be omitted and a space may replace the T; an offset is accepted only when it agrees with the business timezone (a disagreeing one is refused with JOB_REQUEST_INVALID_INPUT rather than guessed). Must be in the future.
      *
      * @return self
      */

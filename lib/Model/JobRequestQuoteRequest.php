@@ -59,6 +59,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPITypes = [
         'crew' => '\Crisphive\Model\JobRequestCrewMemberInput[]',
         'demobilization_minutes' => 'int',
+        'force' => 'bool',
         'job_duration_minutes' => 'int',
         'mobilization_minutes' => 'int',
         'status_version' => 'int'
@@ -74,6 +75,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPIFormats = [
         'crew' => null,
         'demobilization_minutes' => null,
+        'force' => null,
         'job_duration_minutes' => null,
         'mobilization_minutes' => null,
         'status_version' => null
@@ -87,6 +89,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static array $openAPINullables = [
         'crew' => false,
         'demobilization_minutes' => false,
+        'force' => false,
         'job_duration_minutes' => false,
         'mobilization_minutes' => false,
         'status_version' => false
@@ -180,6 +183,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $attributeMap = [
         'crew' => 'crew',
         'demobilization_minutes' => 'demobilization_minutes',
+        'force' => 'force',
         'job_duration_minutes' => 'job_duration_minutes',
         'mobilization_minutes' => 'mobilization_minutes',
         'status_version' => 'status_version'
@@ -193,6 +197,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $setters = [
         'crew' => 'setCrew',
         'demobilization_minutes' => 'setDemobilizationMinutes',
+        'force' => 'setForce',
         'job_duration_minutes' => 'setJobDurationMinutes',
         'mobilization_minutes' => 'setMobilizationMinutes',
         'status_version' => 'setStatusVersion'
@@ -206,6 +211,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $getters = [
         'crew' => 'getCrew',
         'demobilization_minutes' => 'getDemobilizationMinutes',
+        'force' => 'getForce',
         'job_duration_minutes' => 'getJobDurationMinutes',
         'mobilization_minutes' => 'getMobilizationMinutes',
         'status_version' => 'getStatusVersion'
@@ -270,6 +276,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $this->setIfExists('crew', $data ?? [], null);
         $this->setIfExists('demobilization_minutes', $data ?? [], null);
+        $this->setIfExists('force', $data ?? [], null);
         $this->setIfExists('job_duration_minutes', $data ?? [], null);
         $this->setIfExists('mobilization_minutes', $data ?? [], null);
         $this->setIfExists('status_version', $data ?? [], null);
@@ -310,10 +317,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
             $invalidProperties[] = "invalid value for 'demobilization_minutes', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['job_duration_minutes'] === null) {
-            $invalidProperties[] = "'job_duration_minutes' can't be null";
-        }
-        if (($this->container['job_duration_minutes'] < 1)) {
+        if (!is_null($this->container['job_duration_minutes']) && ($this->container['job_duration_minutes'] < 1)) {
             $invalidProperties[] = "invalid value for 'job_duration_minutes', must be bigger than or equal to 1.";
         }
 
@@ -400,9 +404,36 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
+     * Gets force
+     *
+     * @return bool|null
+     */
+    public function getForce()
+    {
+        return $this->container['force'];
+    }
+
+    /**
+     * Sets force
+     *
+     * @param bool|null $force Schedule the job even when no technician can take it in ANY window the customer asked for (outside working hours, outside every service area, nobody free). Without it that case answers 409 JOB_REQUEST_QUOTE_NOT_SCHEDULABLE with the reason, so the coordinator can agree a different time with the customer first. Send true only after that conversation; the override is recorded in the activity feed.
+     *
+     * @return self
+     */
+    public function setForce($force)
+    {
+        if (is_null($force)) {
+            throw new \InvalidArgumentException('non-nullable force cannot be null');
+        }
+        $this->container['force'] = $force;
+
+        return $this;
+    }
+
+    /**
      * Gets job_duration_minutes
      *
-     * @return int
+     * @return int|null
      */
     public function getJobDurationMinutes()
     {
@@ -412,7 +443,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets job_duration_minutes
      *
-     * @param int $job_duration_minutes Hands-on work duration in minutes (man-minutes for a crew job). Required, min 1.
+     * @param int|null $job_duration_minutes Hands-on work duration in minutes (man-minutes for a crew job), min 1. On POST /quote it may be OMITTED when the job's job type carries a default_duration_minutes: the quote then uses the type's default duration and its default buffers (a buffer you send still wins). No duration and no default answers 400 JOB_REQUEST_QUOTE_INVALID. PATCH /quote always requires it.
      *
      * @return self
      */

@@ -71,8 +71,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => '\DateTime',
         'last_login_at' => '\DateTime',
         'leads' => '\Crisphive\Model\TechnicianLeadRef[]',
+        'left_at' => '\DateTime',
         'phone' => 'string',
         'role' => 'string',
+        'role_key' => 'string',
         'service_areas' => '\Crisphive\Model\TechnicianServiceAreaRef[]',
         'start_location_lat' => 'float',
         'start_location_long' => 'float',
@@ -105,8 +107,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => 'date',
         'last_login_at' => 'date-time',
         'leads' => null,
+        'left_at' => 'date-time',
         'phone' => null,
         'role' => null,
+        'role_key' => null,
         'service_areas' => null,
         'start_location_lat' => null,
         'start_location_long' => null,
@@ -137,8 +141,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => false,
         'last_login_at' => false,
         'leads' => false,
+        'left_at' => false,
         'phone' => false,
         'role' => false,
+        'role_key' => false,
         'service_areas' => false,
         'start_location_lat' => false,
         'start_location_long' => false,
@@ -249,8 +255,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => 'join_date',
         'last_login_at' => 'last_login_at',
         'leads' => 'leads',
+        'left_at' => 'left_at',
         'phone' => 'phone',
         'role' => 'role',
+        'role_key' => 'role_key',
         'service_areas' => 'service_areas',
         'start_location_lat' => 'start_location_lat',
         'start_location_long' => 'start_location_long',
@@ -281,8 +289,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => 'setJoinDate',
         'last_login_at' => 'setLastLoginAt',
         'leads' => 'setLeads',
+        'left_at' => 'setLeftAt',
         'phone' => 'setPhone',
         'role' => 'setRole',
+        'role_key' => 'setRoleKey',
         'service_areas' => 'setServiceAreas',
         'start_location_lat' => 'setStartLocationLat',
         'start_location_long' => 'setStartLocationLong',
@@ -313,8 +323,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'join_date' => 'getJoinDate',
         'last_login_at' => 'getLastLoginAt',
         'leads' => 'getLeads',
+        'left_at' => 'getLeftAt',
         'phone' => 'getPhone',
         'role' => 'getRole',
+        'role_key' => 'getRoleKey',
         'service_areas' => 'getServiceAreas',
         'start_location_lat' => 'getStartLocationLat',
         'start_location_long' => 'getStartLocationLong',
@@ -369,6 +381,11 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ASSIGNMENT_TIER_LEAD = 'lead';
     public const ASSIGNMENT_TIER_BUDDY = 'buddy';
     public const ASSIGNMENT_TIER_FLOAT = 'float';
+    public const ROLE_KEY_OWNER = 'owner';
+    public const ROLE_KEY_ADMINISTRATOR = 'administrator';
+    public const ROLE_KEY_BOOKING_COORDINATOR = 'booking_coordinator';
+    public const ROLE_KEY_SUPERVISOR = 'supervisor';
+    public const ROLE_KEY_TECHNICIAN = 'technician';
     public const START_LOCATION_TYPE_HOME = 'home';
     public const START_LOCATION_TYPE_OFFICE = 'office';
 
@@ -383,6 +400,22 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ASSIGNMENT_TIER_LEAD,
             self::ASSIGNMENT_TIER_BUDDY,
             self::ASSIGNMENT_TIER_FLOAT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getRoleKeyAllowableValues()
+    {
+        return [
+            self::ROLE_KEY_OWNER,
+            self::ROLE_KEY_ADMINISTRATOR,
+            self::ROLE_KEY_BOOKING_COORDINATOR,
+            self::ROLE_KEY_SUPERVISOR,
+            self::ROLE_KEY_TECHNICIAN,
         ];
     }
 
@@ -428,8 +461,10 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('join_date', $data ?? [], null);
         $this->setIfExists('last_login_at', $data ?? [], null);
         $this->setIfExists('leads', $data ?? [], null);
+        $this->setIfExists('left_at', $data ?? [], null);
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('role', $data ?? [], null);
+        $this->setIfExists('role_key', $data ?? [], null);
         $this->setIfExists('service_areas', $data ?? [], null);
         $this->setIfExists('start_location_lat', $data ?? [], null);
         $this->setIfExists('start_location_long', $data ?? [], null);
@@ -472,6 +507,15 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'assignment_tier', must be one of '%s'",
                 $this->container['assignment_tier'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getRoleKeyAllowableValues();
+        if (!is_null($this->container['role_key']) && !in_array($this->container['role_key'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'role_key', must be one of '%s'",
+                $this->container['role_key'],
                 implode("', '", $allowedValues)
             );
         }
@@ -889,6 +933,33 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets left_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLeftAt()
+    {
+        return $this->container['left_at'];
+    }
+
+    /**
+     * Sets left_at
+     *
+     * @param \DateTime|null $left_at Set (RFC3339) only when the member RESIGNED themselves; null otherwise.  It is what separates the two meanings of `status: \"deactive\"`: with `left_at` set the member chose to leave (\"Đã nghỉ việc\"), with it null the business suspended them (\"Tạm khoá\"). Render them differently — the roster otherwise shows somebody who resigned exactly like somebody who was disciplined. Cleared when they are reactivated.
+     *
+     * @return self
+     */
+    public function setLeftAt($left_at)
+    {
+        if (is_null($left_at)) {
+            throw new \InvalidArgumentException('non-nullable left_at cannot be null');
+        }
+        $this->container['left_at'] = $left_at;
+
+        return $this;
+    }
+
+    /**
      * Gets phone
      *
      * @return string|null
@@ -928,7 +999,7 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets role
      *
-     * @param string|null $role Resolved role/group name (e.g. \"Technician\", \"Owner\").
+     * @param string|null $role Resolved role/group name, localized to the request locale (e.g. \"Technician\", \"기술자\").
      *
      * @return self
      */
@@ -938,6 +1009,43 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable role cannot be null');
         }
         $this->container['role'] = $role;
+
+        return $this;
+    }
+
+    /**
+     * Gets role_key
+     *
+     * @return string|null
+     */
+    public function getRoleKey()
+    {
+        return $this->container['role_key'];
+    }
+
+    /**
+     * Sets role_key
+     *
+     * @param string|null $role_key Stable machine key of the role for SYSTEM groups; empty for custom (business-authored) groups. Compare role-specific client behavior against THIS, never against the localized role name.
+     *
+     * @return self
+     */
+    public function setRoleKey($role_key)
+    {
+        if (is_null($role_key)) {
+            throw new \InvalidArgumentException('non-nullable role_key cannot be null');
+        }
+        $allowedValues = $this->getRoleKeyAllowableValues();
+        if (!in_array($role_key, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'role_key', must be one of '%s'",
+                    $role_key,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['role_key'] = $role_key;
 
         return $this;
     }

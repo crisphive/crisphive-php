@@ -438,7 +438,7 @@ class JobRequestSkillSummary implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets name
      *
-     * @param string|null $name Skill display name (resolved to the request locale).
+     * @param string|null $name Skill display name (canonical; skill names carry no locale translations, so this is NOT resolved to the request locale).
      *
      * @return self
      */

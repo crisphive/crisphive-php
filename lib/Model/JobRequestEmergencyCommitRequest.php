@@ -57,6 +57,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override' => 'bool',
         'displacement_mode' => 'string',
         'emergency_expected_version' => 'int',
         'emergency_job_id' => 'string',
@@ -74,6 +75,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override' => null,
         'displacement_mode' => null,
         'emergency_expected_version' => null,
         'emergency_job_id' => 'uuid',
@@ -89,6 +91,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override' => false,
         'displacement_mode' => false,
         'emergency_expected_version' => false,
         'emergency_job_id' => false,
@@ -184,6 +187,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override' => 'after_hours_override',
         'displacement_mode' => 'displacement_mode',
         'emergency_expected_version' => 'emergency_expected_version',
         'emergency_job_id' => 'emergency_job_id',
@@ -199,6 +203,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override' => 'setAfterHoursOverride',
         'displacement_mode' => 'setDisplacementMode',
         'emergency_expected_version' => 'setEmergencyExpectedVersion',
         'emergency_job_id' => 'setEmergencyJobId',
@@ -214,6 +219,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override' => 'getAfterHoursOverride',
         'displacement_mode' => 'getDisplacementMode',
         'emergency_expected_version' => 'getEmergencyExpectedVersion',
         'emergency_job_id' => 'getEmergencyJobId',
@@ -310,6 +316,7 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('displacement_mode', $data ?? [], null);
         $this->setIfExists('emergency_expected_version', $data ?? [], null);
         $this->setIfExists('emergency_job_id', $data ?? [], null);
@@ -390,6 +397,33 @@ class JobRequestEmergencyCommitRequest implements ModelInterface, ArrayAccess, \
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverride()
+    {
+        return $this->container['after_hours_override'];
+    }
+
+    /**
+     * Sets after_hours_override
+     *
+     * @param bool|null $after_hours_override Place this P0 outside working hours / approved time-off — you have phoned the technician and they agreed. Drops the non-working-day rejection; the response then carries an AFTER_HOURS warning. Double-booking, service area, required skills and the lead-tier rule still reject.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverride($after_hours_override)
+    {
+        if (is_null($after_hours_override)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override cannot be null');
+        }
+        $this->container['after_hours_override'] = $after_hours_override;
+
+        return $this;
+    }
 
     /**
      * Gets displacement_mode

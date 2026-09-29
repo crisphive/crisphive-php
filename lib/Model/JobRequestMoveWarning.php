@@ -57,7 +57,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
+        'blockers' => '\Crisphive\Model\JobRequestBlocker[]',
         'code' => 'string',
+        'customer_window' => '\Crisphive\Model\JobDateBusinessRange[]',
         'earliest_feasible_at' => '\DateTime',
         'job_id' => 'string',
         'message' => 'string',
@@ -73,7 +75,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'blockers' => null,
         'code' => null,
+        'customer_window' => null,
         'earliest_feasible_at' => 'date-time',
         'job_id' => 'uuid',
         'message' => null,
@@ -87,7 +91,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'blockers' => false,
         'code' => false,
+        'customer_window' => false,
         'earliest_feasible_at' => false,
         'job_id' => false,
         'message' => false,
@@ -181,7 +187,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
+        'blockers' => 'blockers',
         'code' => 'code',
+        'customer_window' => 'customer_window',
         'earliest_feasible_at' => 'earliest_feasible_at',
         'job_id' => 'job_id',
         'message' => 'message',
@@ -195,7 +203,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
+        'blockers' => 'setBlockers',
         'code' => 'setCode',
+        'customer_window' => 'setCustomerWindow',
         'earliest_feasible_at' => 'setEarliestFeasibleAt',
         'job_id' => 'setJobId',
         'message' => 'setMessage',
@@ -209,7 +219,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
+        'blockers' => 'getBlockers',
         'code' => 'getCode',
+        'customer_window' => 'getCustomerWindow',
         'earliest_feasible_at' => 'getEarliestFeasibleAt',
         'job_id' => 'getJobId',
         'message' => 'getMessage',
@@ -258,15 +270,25 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
+    public const CODE_MOVED_OUTSIDE_WINDOW = 'MOVED_OUTSIDE_WINDOW';
     public const CODE_TECH_NOT_FEASIBLE = 'TECH_NOT_FEASIBLE';
     public const CODE_PUSHED_OUTSIDE_WINDOW = 'PUSHED_OUTSIDE_WINDOW';
     public const CODE_OVERTIME = 'OVERTIME';
     public const CODE_TIME_OFF_OVERLAP = 'TIME_OFF_OVERLAP';
+    public const CODE_CALENDAR_OVERLAP = 'CALENDAR_OVERLAP';
     public const CODE_VEHICLE_CONFLICT = 'VEHICLE_CONFLICT';
-    public const REASON_CANNOT_ARRIVE_IN_TIME = 'cannot_arrive_in_time';
+    public const CODE_AFTER_HOURS = 'AFTER_HOURS';
+    public const REASON_OUTSIDE_SERVICE_AREA = 'outside_service_area';
     public const REASON_MISSING_REQUIRED_SKILLS = 'missing_required_skills';
-    public const REASON_NOT_AVAILABLE_TODAY = 'not_available_today';
     public const REASON_NOT_LEAD_TIER = 'not_lead_tier';
+    public const REASON_NO_WORKING_DAY = 'no_working_day';
+    public const REASON_ON_TIME_OFF = 'on_time_off';
+    public const REASON_OFF_SHIFT = 'off_shift';
+    public const REASON_OCCUPIED = 'occupied';
+    public const REASON_VISIT_TOO_LONG = 'visit_too_long';
+    public const REASON_CANNOT_ARRIVE_IN_TIME = 'cannot_arrive_in_time';
+    public const REASON_CALENDAR_CONFLICT = 'calendar_conflict';
+    public const REASON_NOT_AVAILABLE_TODAY = 'not_available_today';
 
     /**
      * Gets allowable values of the enum
@@ -276,11 +298,14 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
     public function getCodeAllowableValues()
     {
         return [
+            self::CODE_MOVED_OUTSIDE_WINDOW,
             self::CODE_TECH_NOT_FEASIBLE,
             self::CODE_PUSHED_OUTSIDE_WINDOW,
             self::CODE_OVERTIME,
             self::CODE_TIME_OFF_OVERLAP,
+            self::CODE_CALENDAR_OVERLAP,
             self::CODE_VEHICLE_CONFLICT,
+            self::CODE_AFTER_HOURS,
         ];
     }
 
@@ -292,10 +317,17 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
     public function getReasonAllowableValues()
     {
         return [
-            self::REASON_CANNOT_ARRIVE_IN_TIME,
+            self::REASON_OUTSIDE_SERVICE_AREA,
             self::REASON_MISSING_REQUIRED_SKILLS,
-            self::REASON_NOT_AVAILABLE_TODAY,
             self::REASON_NOT_LEAD_TIER,
+            self::REASON_NO_WORKING_DAY,
+            self::REASON_ON_TIME_OFF,
+            self::REASON_OFF_SHIFT,
+            self::REASON_OCCUPIED,
+            self::REASON_VISIT_TOO_LONG,
+            self::REASON_CANNOT_ARRIVE_IN_TIME,
+            self::REASON_CALENDAR_CONFLICT,
+            self::REASON_NOT_AVAILABLE_TODAY,
         ];
     }
 
@@ -314,7 +346,9 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('blockers', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('customer_window', $data ?? [], null);
         $this->setIfExists('earliest_feasible_at', $data ?? [], null);
         $this->setIfExists('job_id', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
@@ -383,6 +417,33 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
 
 
     /**
+     * Gets blockers
+     *
+     * @return \Crisphive\Model\JobRequestBlocker[]|null
+     */
+    public function getBlockers()
+    {
+        return $this->container['blockers'];
+    }
+
+    /**
+     * Sets blockers
+     *
+     * @param \Crisphive\Model\JobRequestBlocker[]|null $blockers Every hard filter that refused the technician, most-structural first (TECH_NOT_FEASIBLE only). blockers[0] is the row Reason is derived from.
+     *
+     * @return self
+     */
+    public function setBlockers($blockers)
+    {
+        if (is_null($blockers)) {
+            throw new \InvalidArgumentException('non-nullable blockers cannot be null');
+        }
+        $this->container['blockers'] = $blockers;
+
+        return $this;
+    }
+
+    /**
      * Gets code
      *
      * @return string|null
@@ -395,7 +456,7 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets code
      *
-     * @param string|null $code Warning kind: TECH_NOT_FEASIBLE | PUSHED_OUTSIDE_WINDOW | OVERTIME | TIME_OFF_OVERLAP | VEHICLE_CONFLICT.
+     * @param string|null $code Warning kind: MOVED_OUTSIDE_WINDOW | TECH_NOT_FEASIBLE | PUSHED_OUTSIDE_WINDOW | OVERTIME | TIME_OFF_OVERLAP | CALENDAR_OVERLAP | VEHICLE_CONFLICT | AFTER_HOURS.  CALENDAR_OVERLAP is a SEPARATE value from TIME_OFF_OVERLAP on purpose: approved time off is a record the coordinator can open, a personal calendar event is one we cannot see at all.
      *
      * @return self
      */
@@ -415,6 +476,33 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
             );
         }
         $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets customer_window
+     *
+     * @return \Crisphive\Model\JobDateBusinessRange[]|null
+     */
+    public function getCustomerWindow()
+    {
+        return $this->container['customer_window'];
+    }
+
+    /**
+     * Sets customer_window
+     *
+     * @param \Crisphive\Model\JobDateBusinessRange[]|null $customer_window MOVED_OUTSIDE_WINDOW only: the customer-confirmed business-local ranges the job was booked into, so the board can show what the customer requested next to the override warning.
+     *
+     * @return self
+     */
+    public function setCustomerWindow($customer_window)
+    {
+        if (is_null($customer_window)) {
+            throw new \InvalidArgumentException('non-nullable customer_window cannot be null');
+        }
+        $this->container['customer_window'] = $customer_window;
 
         return $this;
     }
@@ -459,7 +547,7 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets job_id
      *
-     * @param string|null $job_id The displaced job this warning is about (per-job warnings only).
+     * @param string|null $job_id The job this warning is about (per-job warnings only).
      *
      * @return self
      */
@@ -540,7 +628,7 @@ class JobRequestMoveWarning implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets reason
      *
-     * @param string|null $reason Machine cause, TECH_NOT_FEASIBLE only: cannot_arrive_in_time (see earliest_feasible_at) | missing_required_skills | not_available_today | not_lead_tier.
+     * @param string|null $reason Machine cause, TECH_NOT_FEASIBLE only. Blockers[0].kind, or not_available_today when the diagnosis was unavailable. EXTEND-ONLY: a client switching on this MUST carry a default branch.  calendar_conflict is the one value NOT in smartassign.BlockerKind: it is raised by the crew-assign path, never by ExplainInfeasibility, so it never appears in Blockers. A busy window on the technician's own PERSONAL calendar covers the visit. It is kept separate from on_time_off because approved leave is a record the coordinator can open and weigh, while this one is the obstacle we deliberately cannot see, so the action is a phone call. It may arrive alongside earliest_feasible_at.
      *
      * @return self
      */

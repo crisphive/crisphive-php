@@ -62,6 +62,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'string',
         'last_request_at' => '\DateTime',
         'request_count' => 'int',
+        'sms_opt_in' => 'bool',
         'status' => 'string',
         'tier' => 'string',
         'uid' => 'string',
@@ -81,6 +82,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'uuid',
         'last_request_at' => 'date-time',
         'request_count' => null,
+        'sms_opt_in' => null,
         'status' => null,
         'tier' => null,
         'uid' => null,
@@ -98,6 +100,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => false,
         'last_request_at' => false,
         'request_count' => false,
+        'sms_opt_in' => false,
         'status' => false,
         'tier' => false,
         'uid' => false,
@@ -195,6 +198,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'last_request_at' => 'last_request_at',
         'request_count' => 'request_count',
+        'sms_opt_in' => 'sms_opt_in',
         'status' => 'status',
         'tier' => 'tier',
         'uid' => 'uid',
@@ -212,6 +216,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'last_request_at' => 'setLastRequestAt',
         'request_count' => 'setRequestCount',
+        'sms_opt_in' => 'setSmsOptIn',
         'status' => 'setStatus',
         'tier' => 'setTier',
         'uid' => 'setUid',
@@ -229,6 +234,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'last_request_at' => 'getLastRequestAt',
         'request_count' => 'getRequestCount',
+        'sms_opt_in' => 'getSmsOptIn',
         'status' => 'getStatus',
         'tier' => 'getTier',
         'uid' => 'getUid',
@@ -327,6 +333,7 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('last_request_at', $data ?? [], null);
         $this->setIfExists('request_count', $data ?? [], null);
+        $this->setIfExists('sms_opt_in', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('tier', $data ?? [], null);
         $this->setIfExists('uid', $data ?? [], null);
@@ -524,6 +531,33 @@ class CustomerListItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable request_count cannot be null');
         }
         $this->container['request_count'] = $request_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_opt_in
+     *
+     * @return bool|null
+     */
+    public function getSmsOptIn()
+    {
+        return $this->container['sms_opt_in'];
+    }
+
+    /**
+     * Sets sms_opt_in
+     *
+     * @param bool|null $sms_opt_in True when the customer has explicitly consented to receive SMS.
+     *
+     * @return self
+     */
+    public function setSmsOptIn($sms_opt_in)
+    {
+        if (is_null($sms_opt_in)) {
+            throw new \InvalidArgumentException('non-nullable sms_opt_in cannot be null');
+        }
+        $this->container['sms_opt_in'] = $sms_opt_in;
 
         return $this;
     }

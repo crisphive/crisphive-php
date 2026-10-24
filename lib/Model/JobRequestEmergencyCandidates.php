@@ -476,7 +476,7 @@ class JobRequestEmergencyCandidates implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets emergency_job_id
      *
-     * @param string|null $emergency_job_id ID of the P0 job being placed.
+     * @param string|null $emergency_job_id ID of the P0 job being placed. Absent for a probe -- a `job` that does not exist yet.
      *
      * @return self
      */

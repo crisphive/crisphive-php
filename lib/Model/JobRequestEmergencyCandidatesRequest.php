@@ -59,6 +59,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static $openAPITypes = [
         'after_hours_override' => 'bool',
         'emergency_job_id' => 'string',
+        'job' => '\Crisphive\Model\JobRequestEmergencyInlineJob',
         'limit' => 'int',
         'mode' => 'string',
         'start_at' => '\DateTime'
@@ -74,6 +75,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static $openAPIFormats = [
         'after_hours_override' => null,
         'emergency_job_id' => 'uuid',
+        'job' => null,
         'limit' => null,
         'mode' => null,
         'start_at' => 'date-time'
@@ -87,6 +89,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static array $openAPINullables = [
         'after_hours_override' => false,
         'emergency_job_id' => false,
+        'job' => false,
         'limit' => false,
         'mode' => false,
         'start_at' => false
@@ -180,6 +183,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static $attributeMap = [
         'after_hours_override' => 'after_hours_override',
         'emergency_job_id' => 'emergency_job_id',
+        'job' => 'job',
         'limit' => 'limit',
         'mode' => 'mode',
         'start_at' => 'start_at'
@@ -193,6 +197,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static $setters = [
         'after_hours_override' => 'setAfterHoursOverride',
         'emergency_job_id' => 'setEmergencyJobId',
+        'job' => 'setJob',
         'limit' => 'setLimit',
         'mode' => 'setMode',
         'start_at' => 'setStartAt'
@@ -206,6 +211,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     protected static $getters = [
         'after_hours_override' => 'getAfterHoursOverride',
         'emergency_job_id' => 'getEmergencyJobId',
+        'job' => 'getJob',
         'limit' => 'getLimit',
         'mode' => 'getMode',
         'start_at' => 'getStartAt'
@@ -285,6 +291,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     {
         $this->setIfExists('after_hours_override', $data ?? [], null);
         $this->setIfExists('emergency_job_id', $data ?? [], null);
+        $this->setIfExists('job', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('mode', $data ?? [], null);
         $this->setIfExists('start_at', $data ?? [], null);
@@ -317,9 +324,6 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     {
         $invalidProperties = [];
 
-        if ($this->container['emergency_job_id'] === null) {
-            $invalidProperties[] = "'emergency_job_id' can't be null";
-        }
         if (!is_null($this->container['limit']) && ($this->container['limit'] > 10)) {
             $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 10.";
         }
@@ -388,7 +392,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     /**
      * Gets emergency_job_id
      *
-     * @return string
+     * @return string|null
      */
     public function getEmergencyJobId()
     {
@@ -398,7 +402,7 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
     /**
      * Sets emergency_job_id
      *
-     * @param string $emergency_job_id ID of the P0 job to place.
+     * @param string|null $emergency_job_id UUID of the P0 job to place. Send this OR `job`, never both and never neither.
      *
      * @return self
      */
@@ -408,6 +412,33 @@ class JobRequestEmergencyCandidatesRequest implements ModelInterface, ArrayAcces
             throw new \InvalidArgumentException('non-nullable emergency_job_id cannot be null');
         }
         $this->container['emergency_job_id'] = $emergency_job_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets job
+     *
+     * @return \Crisphive\Model\JobRequestEmergencyInlineJob|null
+     */
+    public function getJob()
+    {
+        return $this->container['job'];
+    }
+
+    /**
+     * Sets job
+     *
+     * @param \Crisphive\Model\JobRequestEmergencyInlineJob|null $job A job that does not exist yet — the wizard's read-only preview before anything is written. Send this OR `emergency_job_id`.
+     *
+     * @return self
+     */
+    public function setJob($job)
+    {
+        if (is_null($job)) {
+            throw new \InvalidArgumentException('non-nullable job cannot be null');
+        }
+        $this->container['job'] = $job;
 
         return $this;
     }

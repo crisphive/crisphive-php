@@ -248,6 +248,7 @@ class JobRequestBookAndConfirmRefusal implements ModelInterface, ArrayAccess, \J
 
     public const STAGE_QUOTE = 'quote';
     public const STAGE_CONFIRM = 'confirm';
+    public const STAGE_DISPATCH = 'dispatch';
 
     /**
      * Gets allowable values of the enum
@@ -259,6 +260,7 @@ class JobRequestBookAndConfirmRefusal implements ModelInterface, ArrayAccess, \J
         return [
             self::STAGE_QUOTE,
             self::STAGE_CONFIRM,
+            self::STAGE_DISPATCH,
         ];
     }
 
@@ -435,7 +437,7 @@ class JobRequestBookAndConfirmRefusal implements ModelInterface, ArrayAccess, \J
     /**
      * Sets stage
      *
-     * @param string|null $stage Which step refused: quote or confirm.
+     * @param string|null $stage Which step refused: quote, confirm, or dispatch (the P0 cascade).
      *
      * @return self
      */

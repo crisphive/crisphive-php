@@ -57,6 +57,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override_required' => 'bool',
         'business_timezone' => 'string',
         'crew_changes' => '\Crisphive\Model\JobRequestCrewChange[]',
         'days' => '\Crisphive\Model\JobRequestRescheduleDay[]',
@@ -80,6 +81,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override_required' => null,
         'business_timezone' => null,
         'crew_changes' => null,
         'days' => null,
@@ -101,6 +103,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override_required' => false,
         'business_timezone' => false,
         'crew_changes' => false,
         'days' => false,
@@ -202,6 +205,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override_required' => 'after_hours_override_required',
         'business_timezone' => 'business_timezone',
         'crew_changes' => 'crew_changes',
         'days' => 'days',
@@ -223,6 +227,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override_required' => 'setAfterHoursOverrideRequired',
         'business_timezone' => 'setBusinessTimezone',
         'crew_changes' => 'setCrewChanges',
         'days' => 'setDays',
@@ -244,6 +249,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override_required' => 'getAfterHoursOverrideRequired',
         'business_timezone' => 'getBusinessTimezone',
         'crew_changes' => 'getCrewChanges',
         'days' => 'getDays',
@@ -331,6 +337,7 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override_required', $data ?? [], null);
         $this->setIfExists('business_timezone', $data ?? [], null);
         $this->setIfExists('crew_changes', $data ?? [], null);
         $this->setIfExists('days', $data ?? [], null);
@@ -396,6 +403,33 @@ class JobRequestMovePlan implements ModelInterface, ArrayAccess, \JsonSerializab
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override_required
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverrideRequired()
+    {
+        return $this->container['after_hours_override_required'];
+    }
+
+    /**
+     * Sets after_hours_override_required
+     *
+     * @param bool|null $after_hours_override_required True on a PREVIEW that lands a p0 single-person job on a day the business does not work, sent without after_hours_override. The plan is shown as the override would place it; to commit it, ask the coordinator whether they have phoned the technician and send after_hours_override=true. Always false on a commit (a commit without the flag refuses instead).
+     *
+     * @return self
+     */
+    public function setAfterHoursOverrideRequired($after_hours_override_required)
+    {
+        if (is_null($after_hours_override_required)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override_required cannot be null');
+        }
+        $this->container['after_hours_override_required'] = $after_hours_override_required;
+
+        return $this;
+    }
 
     /**
      * Gets business_timezone

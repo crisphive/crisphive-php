@@ -417,9 +417,6 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = "invalid value for 'buddy_ids', number of items must be less than or equal to 50.";
         }
 
-        if ($this->container['business_group_id'] === null) {
-            $invalidProperties[] = "'business_group_id' can't be null";
-        }
         if (!is_null($this->container['email']) && (mb_strlen($this->container['email']) > 255)) {
             $invalidProperties[] = "invalid value for 'email', the character length must be smaller than or equal to 255.";
         }
@@ -527,7 +524,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets assignment_tier
      *
-     * @param string|null $assignment_tier Crew tier the matching engine assigns by: lead (can head a job), buddy (crew helper), float (excluded from auto crew-assign).
+     * @param string|null $assignment_tier Crew tier the matching engine assigns by: lead (can head a job), buddy (crew helper), float (excluded from auto crew-assign). IGNORED — stored empty, no error — when the role is Booking Coordinator, Administrator or Viewer: office roles are never assigned jobs. Technician, Owner, Supervisor and custom roles keep the tier.
      *
      * @return self
      */
@@ -585,7 +582,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets business_group_id
      *
-     * @return string
+     * @return string|null
      */
     public function getBusinessGroupId()
     {
@@ -595,7 +592,7 @@ class TechnicianCreateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets business_group_id
      *
-     * @param string $business_group_id Role group for the new member. Discover IDs via GET /permission/groups (Owner/Administrator groups are rejected in sandbox mode).
+     * @param string|null $business_group_id Role group for the new member. Optional: omitted or empty assigns the business's Technician group. To assign another group, copy its ID from the dashboard (Settings → Permissions) or from an existing member's `business_group_id`. Owner/Administrator groups are rejected in sandbox mode and for API-key callers.
      *
      * @return self
      */

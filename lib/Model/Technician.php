@@ -62,6 +62,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => 'string[]',
         'business_group_id' => 'string',
         'business_id' => 'string',
+        'calendar_nudge_due_at' => '\DateTime',
+        'calendar_nudged_at' => '\DateTime',
+        'calendar_requested_at' => '\DateTime',
         'created_at' => '\DateTime',
         'deleted_at' => '\DateTime',
         'email' => 'string',
@@ -98,6 +101,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => 'uuid',
         'business_group_id' => 'uuid',
         'business_id' => 'uuid',
+        'calendar_nudge_due_at' => 'date-time',
+        'calendar_nudged_at' => 'date-time',
+        'calendar_requested_at' => 'date-time',
         'created_at' => 'date-time',
         'deleted_at' => 'date-time',
         'email' => null,
@@ -132,6 +138,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => false,
         'business_group_id' => false,
         'business_id' => false,
+        'calendar_nudge_due_at' => false,
+        'calendar_nudged_at' => false,
+        'calendar_requested_at' => false,
         'created_at' => false,
         'deleted_at' => false,
         'email' => false,
@@ -246,6 +255,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => 'buddy_ids',
         'business_group_id' => 'business_group_id',
         'business_id' => 'business_id',
+        'calendar_nudge_due_at' => 'calendar_nudge_due_at',
+        'calendar_nudged_at' => 'calendar_nudged_at',
+        'calendar_requested_at' => 'calendar_requested_at',
         'created_at' => 'created_at',
         'deleted_at' => 'deleted_at',
         'email' => 'email',
@@ -280,6 +292,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => 'setBuddyIds',
         'business_group_id' => 'setBusinessGroupId',
         'business_id' => 'setBusinessId',
+        'calendar_nudge_due_at' => 'setCalendarNudgeDueAt',
+        'calendar_nudged_at' => 'setCalendarNudgedAt',
+        'calendar_requested_at' => 'setCalendarRequestedAt',
         'created_at' => 'setCreatedAt',
         'deleted_at' => 'setDeletedAt',
         'email' => 'setEmail',
@@ -314,6 +329,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         'buddy_ids' => 'getBuddyIds',
         'business_group_id' => 'getBusinessGroupId',
         'business_id' => 'getBusinessId',
+        'calendar_nudge_due_at' => 'getCalendarNudgeDueAt',
+        'calendar_nudged_at' => 'getCalendarNudgedAt',
+        'calendar_requested_at' => 'getCalendarRequestedAt',
         'created_at' => 'getCreatedAt',
         'deleted_at' => 'getDeletedAt',
         'email' => 'getEmail',
@@ -452,6 +470,9 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('buddy_ids', $data ?? [], null);
         $this->setIfExists('business_group_id', $data ?? [], null);
         $this->setIfExists('business_id', $data ?? [], null);
+        $this->setIfExists('calendar_nudge_due_at', $data ?? [], null);
+        $this->setIfExists('calendar_nudged_at', $data ?? [], null);
+        $this->setIfExists('calendar_requested_at', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('deleted_at', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
@@ -685,6 +706,87 @@ class Technician implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable business_id cannot be null');
         }
         $this->container['business_id'] = $business_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets calendar_nudge_due_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCalendarNudgeDueAt()
+    {
+        return $this->container['calendar_nudge_due_at'];
+    }
+
+    /**
+     * Sets calendar_nudge_due_at
+     *
+     * @param \DateTime|null $calendar_nudge_due_at Precomputed deadline for the single calendar-connect nudge -- CalendarRequestedAt plus the sweep's three-day window -- so the dashboard never has to add three days and guess (the `is_fallback` / `token_stale` convention: the server computes the table state). Omitted, never null, whenever nothing is due: never requested, or already nudged.
+     *
+     * @return self
+     */
+    public function setCalendarNudgeDueAt($calendar_nudge_due_at)
+    {
+        if (is_null($calendar_nudge_due_at)) {
+            throw new \InvalidArgumentException('non-nullable calendar_nudge_due_at cannot be null');
+        }
+        $this->container['calendar_nudge_due_at'] = $calendar_nudge_due_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets calendar_nudged_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCalendarNudgedAt()
+    {
+        return $this->container['calendar_nudged_at'];
+    }
+
+    /**
+     * Sets calendar_nudged_at
+     *
+     * @param \DateTime|null $calendar_nudged_at Set (RFC3339) once the one-time unanswered-request reminder has been sent (calendarsync.nudge_sweep); omitted otherwise -- either because the technician answered, or because the three-day window has not elapsed yet. The sweep never nudges twice.
+     *
+     * @return self
+     */
+    public function setCalendarNudgedAt($calendar_nudged_at)
+    {
+        if (is_null($calendar_nudged_at)) {
+            throw new \InvalidArgumentException('non-nullable calendar_nudged_at cannot be null');
+        }
+        $this->container['calendar_nudged_at'] = $calendar_nudged_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets calendar_requested_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCalendarRequestedAt()
+    {
+        return $this->container['calendar_requested_at'];
+    }
+
+    /**
+     * Sets calendar_requested_at
+     *
+     * @param \DateTime|null $calendar_requested_at Set (RFC3339) when the business asked this technician to connect a personal calendar (calendarsync's invite flow, CALENDAR_SYNC_DESIGN.md §5); omitted if never asked. This is the ONLY surface that reports it for a technician who has not yet connected -- calendarsync's own connections list has no row for them at all.
+     *
+     * @return self
+     */
+    public function setCalendarRequestedAt($calendar_requested_at)
+    {
+        if (is_null($calendar_requested_at)) {
+            throw new \InvalidArgumentException('non-nullable calendar_requested_at cannot be null');
+        }
+        $this->container['calendar_requested_at'] = $calendar_requested_at;
 
         return $this;
     }

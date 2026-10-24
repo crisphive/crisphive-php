@@ -416,7 +416,7 @@ class JobRequestQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets force
      *
-     * @param bool|null $force Schedule the job even when no technician can take it in ANY window the customer asked for (outside working hours, outside every service area, nobody free). Without it that case answers 409 JOB_REQUEST_QUOTE_NOT_SCHEDULABLE with the reason, so the coordinator can agree a different time with the customer first. Send true only after that conversation; the override is recorded in the activity feed.
+     * @param bool|null $force Schedule the job even when no technician can take it in ANY window the customer asked for (outside working hours, outside every service area, nobody free). Without it that case answers 409 JOB_REQUEST_QUOTE_NOT_SCHEDULABLE with the reason, so the coordinator can agree a different time with the customer first. Send true only after that conversation; the override is recorded in the activity feed. A p0 (emergency) job is EXEMPT: the check never runs for one, because a p0 is placed by the dispatcher (force-assign, displacement, after_hours_override) and never offered through the customer's slot picker — so `force` is neither needed nor recorded there.
      *
      * @return self
      */

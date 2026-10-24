@@ -57,6 +57,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
       * @var string[]
       */
     protected static $openAPITypes = [
+        'after_hours_override_required' => 'bool',
         'business_timezone' => 'string',
         'days' => '\Crisphive\Model\JobRequestRescheduleDay[]',
         'emergency_end' => '\DateTime',
@@ -78,6 +79,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'after_hours_override_required' => null,
         'business_timezone' => null,
         'days' => null,
         'emergency_end' => 'date-time',
@@ -97,6 +99,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'after_hours_override_required' => false,
         'business_timezone' => false,
         'days' => false,
         'emergency_end' => false,
@@ -196,6 +199,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $attributeMap = [
+        'after_hours_override_required' => 'after_hours_override_required',
         'business_timezone' => 'business_timezone',
         'days' => 'days',
         'emergency_end' => 'emergency_end',
@@ -215,6 +219,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $setters = [
+        'after_hours_override_required' => 'setAfterHoursOverrideRequired',
         'business_timezone' => 'setBusinessTimezone',
         'days' => 'setDays',
         'emergency_end' => 'setEmergencyEnd',
@@ -234,6 +239,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $getters = [
+        'after_hours_override_required' => 'getAfterHoursOverrideRequired',
         'business_timezone' => 'getBusinessTimezone',
         'days' => 'getDays',
         'emergency_end' => 'getEmergencyEnd',
@@ -319,6 +325,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('after_hours_override_required', $data ?? [], null);
         $this->setIfExists('business_timezone', $data ?? [], null);
         $this->setIfExists('days', $data ?? [], null);
         $this->setIfExists('emergency_end', $data ?? [], null);
@@ -382,6 +389,33 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets after_hours_override_required
+     *
+     * @return bool|null
+     */
+    public function getAfterHoursOverrideRequired()
+    {
+        return $this->container['after_hours_override_required'];
+    }
+
+    /**
+     * Sets after_hours_override_required
+     *
+     * @param bool|null $after_hours_override_required True on a PREVIEW onto a day the business does not work, sent without after_hours_override. The cascade is shown as the override would place it; to commit, confirm the coordinator has phoned the technician and send after_hours_override=true. Always false on a commit.
+     *
+     * @return self
+     */
+    public function setAfterHoursOverrideRequired($after_hours_override_required)
+    {
+        if (is_null($after_hours_override_required)) {
+            throw new \InvalidArgumentException('non-nullable after_hours_override_required cannot be null');
+        }
+        $this->container['after_hours_override_required'] = $after_hours_override_required;
+
+        return $this;
+    }
 
     /**
      * Gets business_timezone
@@ -477,7 +511,7 @@ class JobRequestEmergencyPlan implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets emergency_job_id
      *
-     * @param string|null $emergency_job_id ID of the inserted P0 job.
+     * @param string|null $emergency_job_id ID of the inserted P0 job. Absent for a probe -- a `job` that does not exist yet.
      *
      * @return self
      */

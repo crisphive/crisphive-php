@@ -61,6 +61,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => 'bool',
         'customer_id' => 'string',
         'customer_url' => 'string',
+        'emergency' => '\Crisphive\Model\JobRequestBookAndConfirmEmergencyResult',
         'job_id' => 'string',
         'refusal' => '\Crisphive\Model\JobRequestBookAndConfirmRefusal',
         'scheduled_at' => '\DateTime',
@@ -79,6 +80,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => null,
         'customer_id' => 'uuid',
         'customer_url' => null,
+        'emergency' => null,
         'job_id' => 'uuid',
         'refusal' => null,
         'scheduled_at' => 'date-time',
@@ -95,6 +97,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => false,
         'customer_id' => false,
         'customer_url' => false,
+        'emergency' => false,
         'job_id' => false,
         'refusal' => false,
         'scheduled_at' => false,
@@ -191,6 +194,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => 'confirmed',
         'customer_id' => 'customer_id',
         'customer_url' => 'customer_url',
+        'emergency' => 'emergency',
         'job_id' => 'job_id',
         'refusal' => 'refusal',
         'scheduled_at' => 'scheduled_at',
@@ -207,6 +211,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => 'setConfirmed',
         'customer_id' => 'setCustomerId',
         'customer_url' => 'setCustomerUrl',
+        'emergency' => 'setEmergency',
         'job_id' => 'setJobId',
         'refusal' => 'setRefusal',
         'scheduled_at' => 'setScheduledAt',
@@ -223,6 +228,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         'confirmed' => 'getConfirmed',
         'customer_id' => 'getCustomerId',
         'customer_url' => 'getCustomerUrl',
+        'emergency' => 'getEmergency',
         'job_id' => 'getJobId',
         'refusal' => 'getRefusal',
         'scheduled_at' => 'getScheduledAt',
@@ -290,6 +296,7 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
         $this->setIfExists('confirmed', $data ?? [], null);
         $this->setIfExists('customer_id', $data ?? [], null);
         $this->setIfExists('customer_url', $data ?? [], null);
+        $this->setIfExists('emergency', $data ?? [], null);
         $this->setIfExists('job_id', $data ?? [], null);
         $this->setIfExists('refusal', $data ?? [], null);
         $this->setIfExists('scheduled_at', $data ?? [], null);
@@ -442,6 +449,33 @@ class JobRequestBookAndConfirmResponse implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable customer_url cannot be null');
         }
         $this->container['customer_url'] = $customer_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets emergency
+     *
+     * @return \Crisphive\Model\JobRequestBookAndConfirmEmergencyResult|null
+     */
+    public function getEmergency()
+    {
+        return $this->container['emergency'];
+    }
+
+    /**
+     * Sets emergency
+     *
+     * @param \Crisphive\Model\JobRequestBookAndConfirmEmergencyResult|null $emergency The P0 dispatch, echoed back. Present whenever the request carried `emergency`.
+     *
+     * @return self
+     */
+    public function setEmergency($emergency)
+    {
+        if (is_null($emergency)) {
+            throw new \InvalidArgumentException('non-nullable emergency cannot be null');
+        }
+        $this->container['emergency'] = $emergency;
 
         return $this;
     }

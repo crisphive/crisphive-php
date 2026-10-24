@@ -60,9 +60,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => '\Crisphive\Model\InternalJobrequestHttpAddressReq',
         'customer' => '\Crisphive\Model\JobRequestBookAndConfirmCustomer',
         'customer_id' => 'string',
+        'demobilization_minutes' => 'int',
         'description' => 'string',
+        'emergency' => '\Crisphive\Model\JobRequestBookAndConfirmEmergency',
         'job_duration_minutes' => 'int',
         'job_type_id' => 'string',
+        'mobilization_minutes' => 'int',
         'priority' => 'string',
         'scheduled_at' => '\DateTime',
         'skill_ids' => 'string[]',
@@ -80,9 +83,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => null,
         'customer' => null,
         'customer_id' => 'uuid',
+        'demobilization_minutes' => null,
         'description' => null,
+        'emergency' => null,
         'job_duration_minutes' => null,
         'job_type_id' => 'uuid',
+        'mobilization_minutes' => null,
         'priority' => null,
         'scheduled_at' => 'date-time',
         'skill_ids' => 'uuid',
@@ -98,9 +104,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => false,
         'customer' => false,
         'customer_id' => false,
+        'demobilization_minutes' => false,
         'description' => false,
+        'emergency' => false,
         'job_duration_minutes' => false,
         'job_type_id' => false,
+        'mobilization_minutes' => false,
         'priority' => false,
         'scheduled_at' => false,
         'skill_ids' => false,
@@ -196,9 +205,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => 'address',
         'customer' => 'customer',
         'customer_id' => 'customer_id',
+        'demobilization_minutes' => 'demobilization_minutes',
         'description' => 'description',
+        'emergency' => 'emergency',
         'job_duration_minutes' => 'job_duration_minutes',
         'job_type_id' => 'job_type_id',
+        'mobilization_minutes' => 'mobilization_minutes',
         'priority' => 'priority',
         'scheduled_at' => 'scheduled_at',
         'skill_ids' => 'skill_ids',
@@ -214,9 +226,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => 'setAddress',
         'customer' => 'setCustomer',
         'customer_id' => 'setCustomerId',
+        'demobilization_minutes' => 'setDemobilizationMinutes',
         'description' => 'setDescription',
+        'emergency' => 'setEmergency',
         'job_duration_minutes' => 'setJobDurationMinutes',
         'job_type_id' => 'setJobTypeId',
+        'mobilization_minutes' => 'setMobilizationMinutes',
         'priority' => 'setPriority',
         'scheduled_at' => 'setScheduledAt',
         'skill_ids' => 'setSkillIds',
@@ -232,9 +247,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         'address' => 'getAddress',
         'customer' => 'getCustomer',
         'customer_id' => 'getCustomerId',
+        'demobilization_minutes' => 'getDemobilizationMinutes',
         'description' => 'getDescription',
+        'emergency' => 'getEmergency',
         'job_duration_minutes' => 'getJobDurationMinutes',
         'job_type_id' => 'getJobTypeId',
+        'mobilization_minutes' => 'getMobilizationMinutes',
         'priority' => 'getPriority',
         'scheduled_at' => 'getScheduledAt',
         'skill_ids' => 'getSkillIds',
@@ -320,9 +338,12 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('address', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
         $this->setIfExists('customer_id', $data ?? [], null);
+        $this->setIfExists('demobilization_minutes', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('emergency', $data ?? [], null);
         $this->setIfExists('job_duration_minutes', $data ?? [], null);
         $this->setIfExists('job_type_id', $data ?? [], null);
+        $this->setIfExists('mobilization_minutes', $data ?? [], null);
         $this->setIfExists('priority', $data ?? [], null);
         $this->setIfExists('scheduled_at', $data ?? [], null);
         $this->setIfExists('skill_ids', $data ?? [], null);
@@ -356,12 +377,20 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['demobilization_minutes']) && ($this->container['demobilization_minutes'] < 0)) {
+            $invalidProperties[] = "invalid value for 'demobilization_minutes', must be bigger than or equal to 0.";
+        }
+
         if (!is_null($this->container['description']) && (mb_strlen($this->container['description']) > 2000)) {
             $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 2000.";
         }
 
         if (!is_null($this->container['job_duration_minutes']) && ($this->container['job_duration_minutes'] < 1)) {
             $invalidProperties[] = "invalid value for 'job_duration_minutes', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['mobilization_minutes']) && ($this->container['mobilization_minutes'] < 0)) {
+            $invalidProperties[] = "invalid value for 'mobilization_minutes', must be bigger than or equal to 0.";
         }
 
         $allowedValues = $this->getPriorityAllowableValues();
@@ -405,7 +434,7 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets address
      *
-     * @param \Crisphive\Model\InternalJobrequestHttpAddressReq|null $address Service address. REQUIRED with `customer`; ignored with `customer_id` (the stored customer address is used). Missing coordinates are geocoded.
+     * @param \Crisphive\Model\InternalJobrequestHttpAddressReq|null $address Service address. REQUIRED with `customer`. OPTIONAL with `customer_id`: when sent it is used for THIS JOB and the stored customer address is only the fallback when it is omitted — it is never written back to the customer record. Missing coordinates are geocoded.
      *
      * @return self
      */
@@ -474,6 +503,38 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
     }
 
     /**
+     * Gets demobilization_minutes
+     *
+     * @return int|null
+     */
+    public function getDemobilizationMinutes()
+    {
+        return $this->container['demobilization_minutes'];
+    }
+
+    /**
+     * Sets demobilization_minutes
+     *
+     * @param int|null $demobilization_minutes Demobilization (teardown) minutes after the work, min 0 — same rules as mobilization_minutes.
+     *
+     * @return self
+     */
+    public function setDemobilizationMinutes($demobilization_minutes)
+    {
+        if (is_null($demobilization_minutes)) {
+            throw new \InvalidArgumentException('non-nullable demobilization_minutes cannot be null');
+        }
+
+        if (($demobilization_minutes < 0)) {
+            throw new \InvalidArgumentException('invalid value for $demobilization_minutes when calling JobRequestBookAndConfirmRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['demobilization_minutes'] = $demobilization_minutes;
+
+        return $this;
+    }
+
+    /**
      * Gets description
      *
      * @return string|null
@@ -500,6 +561,33 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
         }
 
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets emergency
+     *
+     * @return \Crisphive\Model\JobRequestBookAndConfirmEmergency|null
+     */
+    public function getEmergency()
+    {
+        return $this->container['emergency'];
+    }
+
+    /**
+     * Sets emergency
+     *
+     * @param \Crisphive\Model\JobRequestBookAndConfirmEmergency|null $emergency P0 dispatch. Present only with priority p0 (or a business whose default priority is p0). See the endpoint description.
+     *
+     * @return self
+     */
+    public function setEmergency($emergency)
+    {
+        if (is_null($emergency)) {
+            throw new \InvalidArgumentException('non-nullable emergency cannot be null');
+        }
+        $this->container['emergency'] = $emergency;
 
         return $this;
     }
@@ -559,6 +647,38 @@ class JobRequestBookAndConfirmRequest implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable job_type_id cannot be null');
         }
         $this->container['job_type_id'] = $job_type_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets mobilization_minutes
+     *
+     * @return int|null
+     */
+    public function getMobilizationMinutes()
+    {
+        return $this->container['mobilization_minutes'];
+    }
+
+    /**
+     * Sets mobilization_minutes
+     *
+     * @param int|null $mobilization_minutes Mobilization (setup/travel-prep) minutes before the work, min 0 — same meaning as on quoteJobRequest. Optional: omitted, the job type's default_mobilization_minutes applies when job_duration_minutes is ALSO omitted, and 0 when you sent a duration (an explicit duration is never mixed with the type's buffers). A value you send always wins. Counted when checking whether a pinned technician_id is free.
+     *
+     * @return self
+     */
+    public function setMobilizationMinutes($mobilization_minutes)
+    {
+        if (is_null($mobilization_minutes)) {
+            throw new \InvalidArgumentException('non-nullable mobilization_minutes cannot be null');
+        }
+
+        if (($mobilization_minutes < 0)) {
+            throw new \InvalidArgumentException('invalid value for $mobilization_minutes when calling JobRequestBookAndConfirmRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['mobilization_minutes'] = $mobilization_minutes;
 
         return $this;
     }

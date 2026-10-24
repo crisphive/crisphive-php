@@ -187,7 +187,7 @@ class JobRequestBusinessApi
      *
      * Book, schedule and confirm a job in one call
      *
-     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Book and confirm in one call (required)
      * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
      *
@@ -206,7 +206,7 @@ class JobRequestBusinessApi
      *
      * Book, schedule and confirm a job in one call
      *
-     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Book and confirm in one call (required)
      * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
      *
@@ -577,7 +577,7 @@ class JobRequestBusinessApi
      *
      * Book, schedule and confirm a job in one call
      *
-     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Book and confirm in one call (required)
      * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
      *
@@ -599,7 +599,7 @@ class JobRequestBusinessApi
      *
      * Book, schedule and confirm a job in one call
      *
-     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Book and confirm in one call (required)
      * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
      *
@@ -650,7 +650,7 @@ class JobRequestBusinessApi
     /**
      * Create request for operation 'bookAndConfirmJobRequest'
      *
-     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Quick booking (required)
+     * @param  \Crisphive\Model\JobRequestBookAndConfirmRequest $job_request_book_and_confirm_request Book and confirm in one call (required)
      * @param  string|null $idempotency_key Makes retries safe: a repeat send with the same key returns the original result instead of booking again (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookAndConfirmJobRequest'] to see the possible values for this operation
      *
@@ -669,7 +669,7 @@ class JobRequestBusinessApi
 
 
 
-        $resourcePath = '/job-requests/quick';
+        $resourcePath = '/job-requests/book-and-confirm';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -10369,7 +10369,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
+     * @return \Crisphive\Model\QuoteJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope
      */
     public function quoteJobRequest($id, $job_request_quote_request, string $contentType = self::contentTypes['quoteJobRequest'][0])
     {
@@ -10388,7 +10388,7 @@ class JobRequestBusinessApi
      *
      * @throws \Crisphive\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crisphive\Model\QuoteJobRequest200Response|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope|\Crisphive\Model\ResponseEnvelope, HTTP status code, HTTP response headers (array of strings)
      */
     public function quoteJobRequestWithHttpInfo($id, $job_request_quote_request, string $contentType = self::contentTypes['quoteJobRequest'][0])
     {
@@ -10419,11 +10419,11 @@ class JobRequestBusinessApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crisphive\Model\ResponseEnvelope' === '\SplFileObject') {
+                    if ('\Crisphive\Model\QuoteJobRequest200Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Crisphive\Model\ResponseEnvelope' !== 'string') {
+                        if ('\Crisphive\Model\QuoteJobRequest200Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10441,7 +10441,7 @@ class JobRequestBusinessApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crisphive\Model\ResponseEnvelope', []),
+                        ObjectSerializer::deserialize($content, '\Crisphive\Model\QuoteJobRequest200Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10622,7 +10622,7 @@ class JobRequestBusinessApi
                 );
             }
 
-            $returnType = '\Crisphive\Model\ResponseEnvelope';
+            $returnType = '\Crisphive\Model\QuoteJobRequest200Response';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -10655,7 +10655,7 @@ class JobRequestBusinessApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crisphive\Model\ResponseEnvelope',
+                        '\Crisphive\Model\QuoteJobRequest200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10749,7 +10749,7 @@ class JobRequestBusinessApi
      */
     public function quoteJobRequestAsyncWithHttpInfo($id, $job_request_quote_request, string $contentType = self::contentTypes['quoteJobRequest'][0])
     {
-        $returnType = '\Crisphive\Model\ResponseEnvelope';
+        $returnType = '\Crisphive\Model\QuoteJobRequest200Response';
         $request = $this->quoteJobRequestRequest($id, $job_request_quote_request, $contentType);
 
         return $this->client

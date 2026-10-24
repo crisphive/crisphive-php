@@ -487,7 +487,7 @@ class TechnicianUpdateRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets assignment_tier
      *
-     * @param string|null $assignment_tier Crew tier: lead / buddy / float (float = excluded from auto crew-assign).
+     * @param string|null $assignment_tier Crew tier: lead / buddy / float (float = excluded from auto crew-assign). IGNORED (stored empty, no error) for Booking Coordinator, Administrator and Viewer — office roles are never assigned jobs, so moving a member into one of them clears the tier.
      *
      * @return self
      */

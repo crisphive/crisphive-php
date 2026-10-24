@@ -58,6 +58,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPITypes = [
         'booked_minutes' => 'int',
+        'calendar_busy' => 'bool',
         'days' => '\Crisphive\Model\JobRequestRescheduleDay[]',
         'distance_km' => 'float',
         'full_name' => 'string',
@@ -78,6 +79,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPIFormats = [
         'booked_minutes' => null,
+        'calendar_busy' => null,
         'days' => null,
         'distance_km' => null,
         'full_name' => null,
@@ -96,6 +98,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
       */
     protected static array $openAPINullables = [
         'booked_minutes' => false,
+        'calendar_busy' => false,
         'days' => false,
         'distance_km' => false,
         'full_name' => false,
@@ -194,6 +197,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
      */
     protected static $attributeMap = [
         'booked_minutes' => 'booked_minutes',
+        'calendar_busy' => 'calendar_busy',
         'days' => 'days',
         'distance_km' => 'distance_km',
         'full_name' => 'full_name',
@@ -212,6 +216,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
      */
     protected static $setters = [
         'booked_minutes' => 'setBookedMinutes',
+        'calendar_busy' => 'setCalendarBusy',
         'days' => 'setDays',
         'distance_km' => 'setDistanceKm',
         'full_name' => 'setFullName',
@@ -230,6 +235,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
      */
     protected static $getters = [
         'booked_minutes' => 'getBookedMinutes',
+        'calendar_busy' => 'getCalendarBusy',
         'days' => 'getDays',
         'distance_km' => 'getDistanceKm',
         'full_name' => 'getFullName',
@@ -299,6 +305,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
     public function __construct(?array $data = null)
     {
         $this->setIfExists('booked_minutes', $data ?? [], null);
+        $this->setIfExists('calendar_busy', $data ?? [], null);
         $this->setIfExists('days', $data ?? [], null);
         $this->setIfExists('distance_km', $data ?? [], null);
         $this->setIfExists('full_name', $data ?? [], null);
@@ -375,6 +382,33 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable booked_minutes cannot be null');
         }
         $this->container['booked_minutes'] = $booked_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets calendar_busy
+     *
+     * @return bool|null
+     */
+    public function getCalendarBusy()
+    {
+        return $this->container['calendar_busy'];
+    }
+
+    /**
+     * Sets calendar_busy
+     *
+     * @param bool|null $calendar_busy True when this technician overlaps a PERSONAL-calendar window and is offered anyway, flagged and sorted last, for you to decide on. Render it as \"has a personal commitment then — phone them before choosing\", never as a recommendation. The event's hours are deliberately NOT disclosed: the platform stores no title and the times are a private commitment.
+     *
+     * @return self
+     */
+    public function setCalendarBusy($calendar_busy)
+    {
+        if (is_null($calendar_busy)) {
+            throw new \InvalidArgumentException('non-nullable calendar_busy cannot be null');
+        }
+        $this->container['calendar_busy'] = $calendar_busy;
 
         return $this;
     }
@@ -608,7 +642,7 @@ class JobRequestEmergencyCandidate implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets warnings
      *
-     * @param \Crisphive\Model\JobRequestMoveWarning[]|null $warnings Per-technician warnings, e.g. TIME_OFF_OVERLAP when this technician is on approved leave at the requested time (only reachable with after_hours_override, which stops leave from rejecting).
+     * @param \Crisphive\Model\JobRequestMoveWarning[]|null $warnings Per-technician warnings: TIME_OFF_OVERLAP when this technician is on approved leave at the requested time (only reachable with after_hours_override, which stops leave from rejecting), and CALENDAR_OVERLAP alongside calendar_busy above.
      *
      * @return self
      */

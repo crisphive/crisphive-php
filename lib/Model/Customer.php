@@ -59,6 +59,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'contact' => '\Crisphive\Model\CustomerContact',
         'profile' => '\Crisphive\Model\CustomerProfile',
+        'quickbooks' => '\Crisphive\Model\CustomerQuickBooksLink',
         'spending' => '\Crisphive\Model\CustomerSpending'
     ];
 
@@ -72,6 +73,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'contact' => null,
         'profile' => null,
+        'quickbooks' => null,
         'spending' => null
     ];
 
@@ -83,6 +85,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'contact' => false,
         'profile' => false,
+        'quickbooks' => false,
         'spending' => false
     ];
 
@@ -174,6 +177,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'contact' => 'contact',
         'profile' => 'profile',
+        'quickbooks' => 'quickbooks',
         'spending' => 'spending'
     ];
 
@@ -185,6 +189,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'contact' => 'setContact',
         'profile' => 'setProfile',
+        'quickbooks' => 'setQuickbooks',
         'spending' => 'setSpending'
     ];
 
@@ -196,6 +201,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'contact' => 'getContact',
         'profile' => 'getProfile',
+        'quickbooks' => 'getQuickbooks',
         'spending' => 'getSpending'
     ];
 
@@ -258,6 +264,7 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('contact', $data ?? [], null);
         $this->setIfExists('profile', $data ?? [], null);
+        $this->setIfExists('quickbooks', $data ?? [], null);
         $this->setIfExists('spending', $data ?? [], null);
     }
 
@@ -353,6 +360,33 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable profile cannot be null');
         }
         $this->container['profile'] = $profile;
+
+        return $this;
+    }
+
+    /**
+     * Gets quickbooks
+     *
+     * @return \Crisphive\Model\CustomerQuickBooksLink|null
+     */
+    public function getQuickbooks()
+    {
+        return $this->container['quickbooks'];
+    }
+
+    /**
+     * Sets quickbooks
+     *
+     * @param \Crisphive\Model\CustomerQuickBooksLink|null $quickbooks The customer's QuickBooks Online counterpart; null when this customer is not linked to one, and for every business without the integration.
+     *
+     * @return self
+     */
+    public function setQuickbooks($quickbooks)
+    {
+        if (is_null($quickbooks)) {
+            throw new \InvalidArgumentException('non-nullable quickbooks cannot be null');
+        }
+        $this->container['quickbooks'] = $quickbooks;
 
         return $this;
     }
